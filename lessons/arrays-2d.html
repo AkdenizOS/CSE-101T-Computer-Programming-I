@@ -1,0 +1,117 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 11 · Ch 8 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pptx/CSE101_Chapter_08_MultidimensionalArrays.pptx" target="_blank" rel="noopener noreferrer">Ch 8 Slayt (PPTX) ↗</a></span>
+  </div>
+  <h1>Çok Boyutlu Diziler (2D Matrisler) ve Ragged Arrays</h1>
+  <p class="lead">Java'da 2B dizilerin "dizilerin dizisi" yapısı, <code>matrix.length</code> vs <code>matrix[r].length</code>, ragged diziler, satır/sütun toplamları ve 2024 Bütünleme Kaprekar <code>parts(n)</code> problemi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="array-of-arrays" data-min="4">
+  <h2>2B dizi = Dizilerin dizisi (Array of Arrays)</h2>
+  <p>Java'da <code>int[][] matrix = new int[3][4];</code> aslında 3 elemanlı bir dizi oluşturur ve bu 3 elemanın her biri 4 elemanlı bir <code>int[]</code> dizisine referans tutar.</p>
+  <div class="box box--rule"><span class="box__label">Kural · İki Farklı <code>.length</code></span>
+    <ul>
+      <li><code>matrix.length</code> → <strong>satır sayısı</strong> (örneğin 3).</li>
+      <li><code>matrix[row].length</code> → <code>row</code> indeksli satırdaki <strong>sütun sayısı</strong> (örneğin 4).</li>
+      <li>Kısayol başlatıcı: <code>int[][] m = { {1, 2, 3}, {4, 5, 6} };</code> → <code>m.length == 2</code>, <code>m[0].length == 3</code>, <code>m[1][2] == 6</code>.</li>
+    </ul>
+  </div>
+  <div class="box box--intuition"><span class="box__label">İki seçim</span>
+    <p><code>m[2][1]</code> için önce üçüncü satırı seç. Sonra o satırın ikinci elemanını oku.</p>
+  </div>
+</section>
+
+<section class="lsec" id="ragged-arrays" data-min="4">
+  <h2>Ragged Arrays (Düzensiz satır uzunlukları)</h2>
+  <p>Her satır bağımsız bir 1B dizi olduğundan satırların uzunlukları farklı olabilir — buna <strong>ragged array</strong> denir:</p>
+  <pre><code>int[][] triangle = new int[3][]; // yalnızca satır sayısı zorunlu!
+triangle[0] = new int[3];
+triangle[1] = new int[2];
+triangle[2] = new int[1];</code></pre>
+  <div class="box box--trap"><span class="box__label">Tuzak · İç Döngüde <code>matrix[0].length</code> Yazma!</span>
+    <p>Ragged bir diziyi satır satır gezerken iç döngünün üst sınırını <code>matrix[0].length</code> değil her zaman <strong><code>matrix[row].length</code></strong> yaz; aksi halde daha kısa bir satırda <code>ArrayIndexOutOfBoundsException</code> alırsın!</p>
+  </div>
+  <div class="quiz" id="cse101-ch8-q1">
+    <p class="quiz__q"><code>int[][] a = new int[][4];</code> bildirimi Java'da geçerli midir?</p>
+    <button class="quiz__opt">Evet, satır sayısı sonradan belirlenir<span class="why">Java 2B diziyi oluştururken önce dış dizinin (satır) boyutunu bilmek zorundadır.</span></button>
+    <button class="quiz__opt" data-correct>Hayır, derleme hatası verir; ilk boyut (satır sayısı) mutlaka belirtilmelidir<span class="why">new int[3][] geçerlidir (ragged array), ancak new int[][4] derleme hatası üretir.</span></button>
+  </div>
+  <div class="box box--example"><span class="box__label">Son eleman</span>
+    <p><code>int[][] m = {{4}, {7, 9}};</code> için her satırın son elemanını <code>m[r][m[r].length - 1]</code> verir. Boş bir satırda bu ifade hangi indeksi üretirdi?</p>
+  </div>
+</section>
+
+<section class="lsec" id="traversal-and-kaprekar" data-min="6">
+  <h2>Satır vs. sütun taraması ve Kaprekar <code>parts(2025)</code> adımlayıcısı</h2>
+  <p><strong>Satır toplamı (row-major)</strong> için dış döngü <code>row</code>, iç döngü <code>col</code> olur. <strong>Sütun toplamı (column-major)</strong> için ise dış döngü <code>col</code>, iç döngü <code>row</code> olur ve her sütun için <code>total</code> sıfırlanır.</p>
+  <p>2024 Güz Bütünleme kodlama sorusunda $45^2 = 2025$ sayısının tüm iki-parçalı bölmelerini <code>int[][]</code> olarak döndüren <code>parts(int n)</code> metodu istendi. Aşağıdaki adımlayıcıda <code>parts(2025)</code> çağrısının $3 \times 2$'lik 2B diziyi nasıl doldurduğunu ve <code>isKaprekar(45)</code> kontrolünü canlı izle:</p>
+  <div id="matrix-stepper"></div>
+  <div data-exam-ref="2024-but-kaprekar"></div>
+</section>
+
+<section class="lsec" id="arrays-2d-quiz" data-min="4">
+  <h2>Kontrol sorusu</h2>
+  <div class="quiz" id="cse101-ch8-q2">
+    <p class="quiz__q">3 satır ve 4 sütunlu bir <code>int[][] grid</code> matrisinin <strong>her sütununun</strong> ayrı ayrı toplamını yazdırmak için döngü başlıkları nasıl olmalıdır?</p>
+    <button class="quiz__opt">Dış: <code>for (int r = 0; r &lt; grid.length; r++)</code>, İç: <code>for (int c = 0; c &lt; grid[r].length; c++)</code><span class="why">Bu yapı her satırın toplamını hesaplar, sütun toplamını değil.</span></button>
+    <button class="quiz__opt" data-correct>Dış: <code>for (int c = 0; c &lt; grid[0].length; c++)</code>, İç: <code>for (int r = 0; r &lt; grid.length; r++)</code><span class="why">Sütunu sabit tutup tüm satırları (r = 0..grid.length-1) gezdiğinde o sütunun toplamını elde edersin.</span></button>
+    <button class="quiz__opt">Dış: <code>for (int c = 0; c &lt; grid.length; c++)</code>, İç: <code>for (int r = 0; r &lt; grid[0].length; r++)</code><span class="why">Dikdörtgen matriste satır ve sütun sınırlarını karıştırmak 3. sütunu atlar ve 4. satırda sınır dışına taşar!</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const n = 45, sq = n * n; // 2025
+  const s = String(sq);
+  const rows = [];
+  for (let cut = 1; cut < s.length; cut++) {
+    rows.push([parseInt(s.slice(0, cut), 10), parseInt(s.slice(cut), 10)]);
+  }
+  const frames = [
+    { filled: 0, activeRow: -1, check: false, caption: `<strong>1. Hazırlık:</strong> $N = ${n}$, $N^2 = ${sq}$ (${s.length} basamak). İki parçaya bölmenin ${s.length - 1} yolu var → <code>int[][] res = new int[${s.length - 1}][2];</code>` }
+  ];
+  rows.forEach((pair, r) => {
+    frames.push({
+      filled: r + 1, activeRow: r, check: false,
+      caption: `<strong>${r + 2}. Satır ${r} dolduruldu:</strong> <code>res[${r}][0] = ${pair[0]}</code>, <code>res[${r}][1] = ${pair[1]}</code> → çift <code>{${pair[0]}, ${pair[1]}}</code>.`
+    });
+  });
+  rows.forEach((pair, r) => {
+    const ok = pair[0] > 0 && pair[1] > 0 && (pair[0] + pair[1] === n);
+    frames.push({
+      filled: rows.length, activeRow: r, check: true, match: ok,
+      caption: `<strong>Kaprekar Kontrolü (Satır ${r}):</strong> <code>${pair[0]} + ${pair[1]} = ${pair[0] + pair[1]}</code> ${ok ? `== ${n} ve her iki parça &gt; 0 → <strong>EŞLEŞTİ! ${n} bir Kaprekar sayısıdır ✓</strong>` : `!= ${n} → eşleşmedi, sıradaki satıra geç.`}`
+    });
+  });
+  const el = document.getElementById("matrix-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "2D Dizi Kurulumu · 2024 Bütünleme parts(2025) & isKaprekar(45)",
+      frames,
+      render(f, idx, stage) {
+        const trs = rows.map((pair, r) => {
+          const isFilled = r < f.filled;
+          const isAct = r === f.activeRow;
+          const bg = isAct ? (f.check ? (f.match ? "var(--ok-bg)" : "var(--bad-bg)") : "var(--ok-bg)") : "var(--paper)";
+          const border = isAct ? (f.check ? (f.match ? "var(--ok)" : "var(--bad)") : "var(--ok)") : "var(--border-strong)";
+          return `<tr>
+            <td style="padding:8px 12px;font-family:var(--mono,monospace);color:var(--fg-subtle)">res[${r}]</td>
+            <td style="padding:8px 16px;border:2px solid ${border};background:${bg};font-family:var(--mono,monospace);font-weight:700;text-align:center">${isFilled ? pair[0] : "0"}</td>
+            <td style="padding:8px 16px;border:2px solid ${border};background:${bg};font-family:var(--mono,monospace);font-weight:700;text-align:center">${isFilled ? pair[1] : "0"}</td>
+            <td style="padding:8px 12px;font-family:var(--mono,monospace)">${isFilled ? `${pair[0]} + ${pair[1]} = ${pair[0] + pair[1]}` : "—"}</td>
+          </tr>`;
+        }).join("");
+        stage.innerHTML =
+          `<div class="table-wrap"><table style="border-collapse:separate;border-spacing:6px">
+            <thead><tr><th>Satır</th><th>col 0 (sol)</th><th>col 1 (sağ)</th><th>Toplam</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table></div>`;
+      }
+    });
+  }
+})();
+</script>

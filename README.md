@@ -1,19 +1,21 @@
-# Akdeniz University CSE-101L-Computer-Programming-I Sources
+# CSE 101T — Computer Programming I
 
-Hello, I am Yahya Efe Kuruçay.
+Akdeniz Üniversitesi Bilgisayar Mühendisliği **CSE 101T (Computer Programming I)** dersi için etkileşimli çalışma notları, ders slaytları, Java kod örnekleri, dönem ödevleri ve çıkmış sınav arşivi.
 
-I am a computer engineering student at Akdeniz University.
+👉 **Etkileşimli ders okuyucu & soru bankası:** [akdenizos.org/lec/cse-101t/](https://akdenizos.org/lec/cse-101t/)
 
-This repo contains the programming assignments I have completed in my Akdeniz University programming lectures.
+## Klasör Haritası
 
-The assignments are written in Java.
+| Klasör / Dosya | İçerik |
+|---|---|
+| [`course-info.md`](course-info.md) | Hoca bilgileri, değerlendirme ağırlıkları, haftalık syllabus ve sınav terimleri |
+| [`course.json`](course.json) | AkdenizOS Course Standard v2 ders manifest'i |
+| [`search.json`](search.json) | Otomatik üretilen arama dizini |
+| [`lessons/`](lessons/) | 9 etkileşimli Türkçe konu anlatımı (canlı adımlayıcılar, kontrol soruları ve çıkmış soru kutuları) |
+| [`exams/`](exams/) | 2024 Güz Finali, 2024 Güz Bütünleme, 2019 Örnek Final, Örnek Vize, Quiz 1–3 arşivi ve birleşik [`questions.json`](exams/questions.json) soru bankası |
+| [`assignments/`](assignments/) | 2023 Güz dönem ödevleri (`Assignment 1a`, `1b`, `2`, `3`, `4`), öğrenci çözümleri ve hoca referans çözümleri |
+| [`resources/`](resources/) | Resmi syllabus, Chapter 0–8, 12 ve 18 ders slaytları (PDF & PPTX), Chapter 1–6 Java kod örnekleri, sınav hazırlık kodları ve öğrenci notları |
 
-For more information about the content of the assignments and the technologies I used, 
-please see the README files (generally there are pdf's in the folders) for the respective assignments.
+## Katkı ve Kaynaklar
 
-I share this repo to leave a digital footprint on the internet. I don't know why, I just like it.
-
-If you have any questions, please feel free to contact me at <a href="https://www.efekurucay.com/" style="color: #00b006;">my website</a>.
-
-Thank you.
-2023.
+Orijinal arşiv katkısı: [Yahya Efe Kuruçay](https://www.efekurucay.com/). Tüm orijinal slaytlar, Java dosyaları, ödevler ve sınav kâğıtları eksiksiz korunmuştur.

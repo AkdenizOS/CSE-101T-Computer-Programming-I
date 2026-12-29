@@ -1,0 +1,149 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 5–6 · Ch 5 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pdf/CSE101_Chapter_05_Repetition.pdf" target="_blank" rel="noopener noreferrer">Ch 5 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Döngüler (<code>while</code>, <code>do-while</code>, <code>for</code>) ve Çıktı İzleme</h1>
+  <p class="lead">Döngü yürütme sayısı, çıkış sonrası sayaç değeri, sentinel kontrollü döngüler, noktalı virgül tuzağı, <code>break</code>/<code>continue</code> ve sınavlarda adım adım trace table.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="three-loops" data-min="5">
+  <h2><code>while</code>, <code>do-while</code> ve <code>for</code> farkı</h2>
+  <p>Bir koşul doğru kaldığı sürece kod bloğunu tekrarlayan yapılara <strong>loop (döngü)</strong> denir. Java'da üç temel döngü vardır:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Hangi Döngü Ne Zaman?</span>
+    <ul>
+      <li><strong><code>while (kosul)</code> (Pre-test):</strong> Koşulu önce sınar. Koşul başlangıçta <code>false</code> ise gövde <strong>0 kez</strong> çalışır (2024 Final S17!). Tekrar sayısı baştan bilinmediğinde veya <em>sentinel value</em> (örn. <code>0</code> girilince dur) ile kullanılır.</li>
+      <li><strong><code>do { ... } while (kosul);</code> (Post-test):</strong> Gövdeyi önce <strong>en az 1 kez</strong> çalıştırır, sonra koşulu kontrol eder. Sonda <code>;</code> zorunludur.</li>
+      <li><strong><code>for (init; cond; update)</code>:</strong> Tekrar sayısı baştan belliyse (sayaç kontrollü) en okunaklı seçenektir. Her <code>for</code> döngüsü bir <code>while</code> döngüsü olarak yeniden yazılabilir (ve tersi de doğrudur).</li>
+    </ul>
+  </div>
+  <div class="box box--example"><span class="box__label">Sıfır tur</span>
+    <p><code>int i = 4;</code> ile başla. <code>while (i &lt; 4) i++;</code> sonrasında değer 4 kalır. <code>do { i++; } while (i &lt; 4);</code> çalıştırırsan değer 5 olur.</p>
+  </div>
+</section>
+
+<section class="lsec" id="count-and-final-i" data-min="5">
+  <h2>Sınav klasiği: Kaç kez çalışır, sonda <code>i</code> kaç olur?</h2>
+  <p>Joseph Ledet'in 2019 Final, Örnek Vize, 2024 Final ve 2024 Bütünleme sınavlarının hepsinde şu ikili soru vardır: <em>"Döngü kaç kez çalışır?"</em> ve <em>"Döngü bitince <code>i</code> kaç olur?"</em></p>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Bir tur farkı (off-by-one)</span>
+    <p>Bu hesaplar $a \le b$ iken, sayaç gövdede değişmiyorsa, erken çıkış ve taşma yoksa geçerlidir. Başlangıç değeri üst sınırı aşarsa iki döngü de sıfır tur çalışır.</p>
+    <ul>
+      <li><code>for (i = a; i &lt; b; i++)</code> → $b - a$ kez çalışır; döngü bittiğinde <code>i == b</code> olur. Örn. <code>i = 1; while (i &lt; 2024) i++;</code> → $2024 - 1 = 2023$ kez çalışır, sonda <code>i = 2024</code>.</li>
+      <li><code>for (i = a; i &lt;= b; i++)</code> → $b - a + 1$ kez çalışır; döngü bittiğinde <code>i == b + 1</code> olur. Örn. <code>for (i = 1; i &lt;= 2024; i++)</code> → $2024$ kez çalışır, sonda <code>i = 2025</code>.</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2024-final-q5"></div>
+  <div data-exam-ref="2024-but-q12"></div>
+</section>
+
+<section class="lsec" id="loop-traps" data-min="4">
+  <h2>Sonsuz döngüler, noktalı virgül, <code>break</code> ve <code>continue</code></h2>
+  <div class="box box--trap"><span class="box__label">Tuzak · Sınavda En Çok Puan Kaybettiren 3 Döngü Hatası</span>
+    <ul>
+      <li><strong><code>while (i &lt; 60);</code></strong> — Koşuldan sonraki <code>;</code> boş gövde üretir. <code>i</code> hiç artmadığından ekran boş kalır ve program <strong>sonsuz döngüye</strong> girer (Örnek Vize Find &amp; Fix S2 ve 2024 Final S25–27!).</li>
+      <li><strong><code>while (true)</code> her zaman sonsuz değildir!</strong> Gövde içinde koşullu <code>break;</code> veya <code>return;</code> varsa döngü normal sonlanır (2024 Bütünleme S10).</li>
+      <li><strong>Ondalıklı sayı ile eşitlik testi:</strong> <code>while (item != 0)</code> içinde <code>item -= 0.1</code> yazmak tehlikelidir; IEEE-754 yuvarlama hatası yüzünden <code>0.0</code> tam tutmayabilir (Ch 5 <code>TestEps.java</code>).</li>
+    </ul>
+  </div>
+  <p><code>break</code> içinde bulunduğu en yakın döngüden tamamen çıkar; <code>continue</code> ise yalnızca o yinelemenin geri kalanını atlayıp bir sonraki kontrole (veya <code>for</code>'daki <code>update</code> adımına) geçer.</p>
+  <div class="quiz" id="cse101-ch5-q1">
+    <p class="quiz__q">Aşağıdaki <code>for</code> döngüsü bittikten sonra <code>sum</code> kaç olur?<br><code>int sum = 0; for (int i = 1; i &lt;= 5; i++) { if (i == 3) continue; sum += i; }</code></p>
+    <button class="quiz__opt"><code>3</code><span class="why">continue döngüyü bitirmez (onu break yapar); yalnızca i == 3 adımını atlar.</span></button>
+    <button class="quiz__opt" data-correct><code>12</code><span class="why">1 + 2 + (3 atlandı) + 4 + 5 = 12.</span></button>
+    <button class="quiz__opt"><code>15</code><span class="why">continue yüzünden i = 3 toplama eklenmez.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="trace-table-stepper" data-min="6">
+  <h2>Canlı Trace Table: Örnek Vize "What is the Output #1"</h2>
+  <p>Sınavda <em>"What is the Output?"</em> sorusunu hatasız çözmenin tek yolu her yinelemede değişkenleri sütun sütun tabloya yazmaktır. Aşağıdaki adımlayıcı, Örnek Vize sayfa 4'teki gerçek döngüyü Java kurallarına göre adım adım çalıştırır:</p>
+  <div id="loop-stepper"></div>
+  <div class="quiz" id="cse101-ch5-q2">
+    <p class="quiz__q">İç içe döngüde dış döngü <code>i = 0..2</code> (3 kez), iç döngü <code>j = 0..2</code> (3 kez) çalışıyorsa iç gövdedeki <code>System.out.println</code> toplam kaç satır yazdırır? (Örnek Vize Output #2)</p>
+    <button class="quiz__opt"><code>6</code><span class="why">İç içe döngülerde tekrar sayıları toplanmaz, çarpılır.</span></button>
+    <button class="quiz__opt" data-correct><code>9</code><span class="why">Dış döngünün her 3 adımında iç döngü 3 kez çalışır: $3 \times 3 = 9$ satır.</span></button>
+    <button class="quiz__opt"><code>3</code><span class="why">Bu yalnızca dış döngünün adım sayısıdır.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const code = [
+    "int i = 1, sum = 1;",
+    "while (i < 40 && sum < 20) {",
+    "    if (i % 2 == 0) {",
+    "        sum += i++;",
+    "        System.out.println(i + \" \" + sum);",
+    "    } else {",
+    "        System.out.println(i + \" \" + sum);",
+    "        i += sum++;",
+    "    }",
+    "}"
+  ];
+  // Real execution generates every trace frame dynamically
+  const frames = [];
+  let i = 1, sum = 1;
+  const out = [];
+  frames.push({ line: 0, i, sum, cond: "—", out: out.slice(), caption: "<strong>Başlangıç:</strong> <code>i = 1</code>, <code>sum = 1</code>. Henüz çıktı yok." });
+  let iter = 0;
+  while (i < 40 && sum < 20) {
+    iter++;
+    const even = (i % 2 === 0);
+    if (even) {
+      const oldI = i, oldSum = sum;
+      sum += i++;
+      out.push(`${i} ${sum}`);
+      frames.push({
+        line: 3, i, sum,
+        cond: `${oldI} < 40 && ${oldSum} < 20 → true (${oldI} çift)`,
+        out: out.slice(),
+        caption: `<strong>Tur ${iter} (Çift dal):</strong> <code>sum += i++</code> → <code>sum = ${oldSum} + ${oldI} = ${sum}</code>, sonra <code>i = ${i}</code>. Ekrana <code>${i} ${sum}</code> yazdırılır.`
+      });
+    } else {
+      const oldI = i, oldSum = sum;
+      out.push(`${i} ${sum}`);
+      i += sum++;
+      frames.push({
+        line: 7, i, sum,
+        cond: `${oldI} < 40 && ${oldSum} < 20 → true (${oldI} tek)`,
+        out: out.slice(),
+        caption: `<strong>Tur ${iter} (Tek dal):</strong> Önce ekrana <code>${oldI} ${oldSum}</code> yazdırılır! Sonra <code>i += sum++</code> → <code>i = ${oldI} + ${oldSum} = ${i}</code>, ardından <code>sum = ${sum}</code>.`
+      });
+    }
+  }
+  frames.push({
+    line: 1, i, sum,
+    cond: `${i} < 40 && ${sum} < 20 → false`,
+    out: out.slice(),
+    caption: `<strong>Bitiş:</strong> <code>i = ${i}</code>, <code>sum = ${sum}</code>. Koşul <code>false</code> olduğundan döngü toplam ${iter} tur ve ${out.length} satır çıktıyla sonlanır.`
+  });
+  const el = document.getElementById("loop-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Trace Table · Örnek Vize Output #1 (Gerçek Yürütme)",
+      frames,
+      render(f, idx, stage) {
+        const outHtml = f.out.length ? f.out.map(l => `<div>${l}</div>`).join("") : '<div class="src">(boş)</div>';
+        stage.innerHTML =
+          `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:start">
+            <div>${Lab.codeView(code, f.line)}</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="padding:10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--paper)">
+                <div class="src">Durum</div>
+                <div><code>i = <strong>${f.i}</strong></code> · <code>sum = <strong>${f.sum}</strong></code></div>
+                <div class="src" style="margin-top:4px">${f.cond}</div>
+              </div>
+              <div style="padding:10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--paper);font-family:var(--mono,monospace);font-size:.9rem">
+                <div class="src" style="margin-bottom:4px">Konsol Çıktısı (${f.out.length} satır)</div>
+                ${outHtml}
+              </div>
+            </div>
+          </div>`;
+      }
+    });
+  }
+})();
+</script>

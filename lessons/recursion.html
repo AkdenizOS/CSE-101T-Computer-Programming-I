@@ -1,0 +1,126 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 13 · Ch 18 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pptx/CSE101_Chapter_18_Recursion.pptx" target="_blank" rel="noopener noreferrer">Ch 18 Slayt (PPTX) ↗</a></span>
+  </div>
+  <h1>Özyineleme (Recursion), Base Case ve Yığın İzleme</h1>
+  <p class="lead">Özyinelemeli metodun üç olmazsa olmazı (Base Case, Recursive Call, Convergence), <code>factorial(4)</code> çağrı yığını açılımı, Fibonacci, <code>repeatChar</code> ve iterasyon karşılaştırması.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="three-parts" data-min="5">
+  <h2>Özyinelemenin (Recursion) üç zorunlu bileşeni</h2>
+  <p>Bir metodun kendi kendini doğrudan veya dolaylı olarak çağırmasına <strong>recursion (özyineleme)</strong> denir. Her geçerli özyinelemeli metodun mutlaka sahip olması gereken <strong>3 bileşen</strong> (2019 Final S20 ve 2024 Bütünleme S3'te birebir soruldu!):</p>
+  <div class="box box--rule"><span class="box__label">Kural · Özyinelemenin 3 Şartı</span>
+    <ol>
+      <li><strong>Base Case (Durma koşulu):</strong> Özyinelemeyi sonlandırıp doğrudan sonuç döndüren en basit durum (örn. <code>if (n == 0) return 1;</code>).</li>
+      <li><strong>Recursive Call (Özyinelemeli çağrı):</strong> Metodun daha küçük bir alt problem için kendisini çağırması.</li>
+      <li><strong>Convergence (Yakınsama):</strong> Her çağrının problemi mutlaka base case'e yaklaştırması — bu yalnızca <code>n - 1</code> olmak zorunda değildir; <code>n / 2</code>, <code>n / 10</code> veya <code>s.substring(1)</code> da yakınsamadır!</li>
+    </ol>
+  </div>
+  <div data-exam-ref="2024-but-q3"></div>
+  <div data-exam-ref="2019-final-q20"></div>
+</section>
+
+<section class="lsec" id="factorial-stack-stepper" data-min="6">
+  <h2><code>factorial(4)</code> çağrı yığını: İniş (push) ve sarılma (unwind)</h2>
+  <p>Faktöriyel tanımı doğal olarak özyinelemelidir: $0! = 1$ (base case) ve $n! = n \cdot (n - 1)!$ ($n &gt; 0$). Her çağrı bitmeden bir sonrakini beklediği için JVM, her çağrıyı <strong>Call Stack</strong>'e üst üste ekler; base case'e ulaşınca dönüş değerleri aşağıya doğru çarpılarak geri döner:</p>
+  <div id="rec-stepper"></div>
+  <div class="box box--trap"><span class="box__label">Tuzak · <code>StackOverflowError</code></span>
+    <p>Base case unutulursa (veya <code>factorial(-1)</code> gibi base case'i atlayan bir girdi verilirse) yığın sonsuza kadar büyür ve JVM çalışma zamanında <strong><code>StackOverflowError</code></strong> fırlatır. Bunu önlemek için base case'i <code>if (n &lt;= 0) return 1;</code> gibi güvenli yazmak iyi alışkanlıktır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="string-and-fib-recursion" data-min="5">
+  <h2>Fibonacci, <code>repeatChar</code> ve özyineleme vs. döngü</h2>
+  <p><strong>Fibonacci:</strong> $\text{fib}(0) = 0$, $\text{fib}(1) = 1$ ve $\text{fib}(n) = \text{fib}(n-1) + \text{fib}(n-2)$. Tek bir çağrı iki yeni çağrı doğurduğu için çağrı sayısı üstel büyür ($O(2^n)$) ve aynı değerler defalarca tekrar hesaplanır.</p>
+  <div class="box box--example"><span class="box__label">Örnek · String Özyinelemesi: <code>repeatChar(char c, int n)</code></span>
+    <pre><code>public static String repeatChar(char c, int n) {
+    if (n &lt;= 0) return "";              // Base case
+    return c + repeatChar(c, n - 1);    // Recursive call + convergence
+}</code></pre>
+    <p><code>repeatChar('a', 3)</code> → <code>'a' + ('a' + ('a' + ""))</code> → <code>"aaa"</code>. Aynı fikirle palindrom kontrolü de yazılır: ilk ve son karakter eşitse <code>isPalindrome(s.substring(1, s.length() - 1))</code> çağrılır (base case: <code>s.length() &lt;= 1</code> → <code>true</code>).</p>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Özyineleme Her Zaman Döngüden Kötü müdür?</span>
+    <p><strong>Hayır!</strong> (2019 Final T/F S27: <em>"A recursive solution is never as good as an iterative one" → False</em>). Özyineleme bellek (call stack) maliyeti taşısa da ağaçlar, klasör tarama ve H-tree gibi özyinelemeli yapılarda döngüye göre çok daha temiz, kısa ve hatasız çözümler sunar.</p>
+  </div>
+</section>
+
+<section class="lsec" id="recursion-quiz" data-min="4">
+  <h2>Kontrol soruları</h2>
+  <div class="quiz" id="cse101-ch18-q1">
+    <p class="quiz__q">Aşağıdaki özyinelemeli metot <code>sumDigits(425)</code> çağrıldığında ne döndürür?<br><code>public static int sumDigits(int n) { if (n &lt; 10) return n; return (n % 10) + sumDigits(n / 10); }</code></p>
+    <button class="quiz__opt"><code>9</code><span class="why">Üç basamak da toplanır: 5 + 2 + 4 = 11.</span></button>
+    <button class="quiz__opt" data-correct><code>11</code><span class="why">5 + sumDigits(42) = 5 + (2 + sumDigits(4)) = 5 + 2 + 4 = 11. Yakınsama burada n - 1 değil n / 10 ile sağlanır!</span></button>
+    <button class="quiz__opt"><code>StackOverflowError</code><span class="why">Her adımda n / 10 basamak sayısını azaltır ve n &lt; 10 base case'ine mutlaka ulaşır.</span></button>
+  </div>
+  <div class="quiz" id="cse101-ch18-q2">
+    <p class="quiz__q"><code>mystery(4)</code> çağrısı ekrana hangi sırayla yazdırır?<br><code>void mystery(int n) { if (n == 0) return; mystery(n - 1); System.out.print(n + " "); }</code></p>
+    <button class="quiz__opt"><code>4 3 2 1</code><span class="why">print satırı özyinelemeli çağrıdan SONRA olduğu için önce en derine (0'a) inilir, dönüş yolunda yazdırılır.</span></button>
+    <button class="quiz__opt" data-correct><code>1 2 3 4</code><span class="why">Yığın LIFO (son giren ilk çıkar) çalışır: mystery(1) önce tamamlanıp 1 yazar, sonra 2, 3 ve en son 4 yazdırılır.</span></button>
+    <button class="quiz__opt"><code>0 1 2 3 4</code><span class="why">n == 0 iken yazdırmadan hemen return edilir.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const frames = [];
+  const stack = [];
+  function traceFact(n) {
+    stack.push({ n, expr: n === 0 ? "base case → 1" : `${n} * factorial(${n - 1})`, ret: null });
+    frames.push({
+      stack: stack.map(x => ({ ...x })),
+      phase: "push",
+      caption: n === 0
+        ? "<strong>Base Case'e ulaşıldı:</strong> <code>factorial(0)</code> doğrudan <strong><code>1</code></strong> döndürür. Artık yığın geriye doğru sarılacak!"
+        : `<strong>Çağrı (Push):</strong> <code>factorial(${n})</code> yığına eklendi; <code>${n} * factorial(${n - 1})</code> hesabını bitirmek için <code>factorial(${n - 1})</code> sonucunu bekliyor.`
+    });
+    let res;
+    if (n === 0) {
+      res = 1;
+    } else {
+      const sub = traceFact(n - 1);
+      res = n * sub;
+      stack[stack.length - 1].ret = res;
+      frames.push({
+        stack: stack.map(x => ({ ...x })),
+        phase: "pop",
+        caption: `<strong>Dönüş (Unwind):</strong> <code>factorial(${n - 1}) = ${sub}</code> geldi → <code>factorial(${n}) = ${n} * ${sub} = <strong>${res}</strong></code> döndürüyor.`
+      });
+    }
+    stack.pop();
+    return res;
+  }
+  const finalVal = traceFact(4);
+  frames.push({
+    stack: [],
+    phase: "done",
+    caption: `<strong>Tamamlandı:</strong> Tüm çerçeveler yığından çıktı. <code>factorial(4) = <strong>${finalVal}</strong></code> ✓.`
+  });
+  const el = document.getElementById("rec-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Call Stack İzleyici · factorial(4) (Gerçek Özyineleme Yürütmesi)",
+      frames,
+      render(f, idx, stage) {
+        if (!f.stack.length) {
+          stage.innerHTML = `<div style="padding:14px;border:2px solid var(--ok);border-radius:10px;background:var(--ok-bg);font-weight:700;text-align:center">Yığın boş · Dönüş değeri = ${finalVal}</div>`;
+          return;
+        }
+        const rows = f.stack.slice().reverse().map((fr, k) => {
+          const top = k === 0;
+          const border = top ? (fr.n === 0 || fr.ret !== null ? "var(--ok)" : "var(--accent,var(--ok))") : "var(--border-strong)";
+          const bg = top ? "var(--ok-bg)" : "var(--paper)";
+          return `<div style="padding:9px 12px;border:2px solid ${border};border-radius:8px;background:${bg};margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono,monospace)">
+            <span><strong>factorial(${fr.n})</strong> · ${fr.expr}</span>
+            <span>${fr.ret !== null ? `→ <strong>${fr.ret}</strong>` : (fr.n === 0 ? "→ <strong>1</strong>" : "bekliyor…")}</span>
+          </div>`;
+        }).join("");
+        stage.innerHTML = `<div class="src" style="margin-bottom:6px">Çağrı Yığını Derinliği: ${f.stack.length}</div>${rows}`;
+      }
+    });
+  }
+})();
+</script>

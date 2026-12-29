@@ -1,0 +1,130 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 7 &amp; 9 · Ch 6 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pdf/CSE101_Chapter_06_Methods.pdf" target="_blank" rel="noopener noreferrer">Ch 6 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Metotlar, Call Stack, Pass-by-Value ve Overloading</h1>
+  <p class="lead">Metot imzası, formal/actual parametre ayrımı, <code>print</code> ile <code>return</code> farkı, çağrı yığını (call stack), değerle aktarım, overloading ve değişken kapsamı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="method-anatomy" data-min="5">
+  <h2>Metot tanımı, imza (signature) ve parametre eşleşmesi</h2>
+  <p>Büyük bir problemi (örneğin Assignment 3 ve 4'teki not sistemi: <code>menu</code>, <code>calculateGrade</code>, <code>countCategory</code>) küçük alt parçalara bölmek için <strong>method (metot)</strong> yazarız:</p>
+  <pre><code>public static int max(int num1, int num2) {
+    return (num1 &gt; num2) ? num1 : num2;
+}</code></pre>
+  <div class="box box--rule"><span class="box__label">Kural · Metot İmzası ve Çağrı Sözleşmesi</span>
+    <ul>
+      <li><strong>Method Signature (Metot imzası):</strong> Yalnızca <code>metotAdı + parametreListesi</code>'dir (örn. <code>max(int, int)</code>). Dönüş tipi (<code>int</code>) ve erişim belirleyici (<code>public static</code>) imzaya <strong>dahil değildir</strong>.</li>
+      <li><strong>Formal parameter vs. Actual parameter (argument):</strong> Metot başlığındaki değişkenler (<code>num1, num2</code>) <em>formal parameter</em>; çağırırken gönderilen değerler (<code>max(5, 2)</code>) <em>argument</em>'tır.</li>
+      <li><strong>Sıra, sayı ve tip eşleşmesi:</strong> Çağrıdaki argümanların sayısı, sırası ve uyumlu tipi metot tanımıyla örtüşmek zorundadır (2019 Final T/F S31).</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2019-final-q18"></div>
+  <div class="box box--example"><span class="box__label">Çağrıdaki sıra</span>
+    <p><code>int fark(int a, int b) { return a - b; }</code> için <code>fark(8, 3)</code> sonucu $8-3=5$ olur. Argümanların yerini değiştirirsen sonuç nasıl değişir?</p>
+  </div>
+</section>
+
+<section class="lsec" id="print-vs-return" data-min="4">
+  <h2><code>void</code> vs. değer döndüren metotlar: <code>print</code> ≠ <code>return</code>!</h2>
+  <p>Joseph Ledet'in Final Review slaytında tam bir sayfa ayırdığı en yaygın öğrenci hatası <code>System.out.println(...)</code> ile <code>return ...;</code> komutunu karıştırmaktır:</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · Ekrana Basmak Değer Döndürmek Değildir</span>
+    <ul>
+      <li><code>void</code> metot değer döndürmez (ekrana çıktı basabilir veya diziyi güncelleyebilir); bir ifadenin içine veya atamanın sağına yazılamaz.</li>
+      <li>Dönüş tipi <code>double</code> olan bir metotta <code>return finalGrade;</code> yerine <code>System.out.print(finalGrade);</code> yazarsan derleyici <strong><code>error: missing return statement</code></strong> verir (2024 Bütünleme Find &amp; Fix Error 1!).</li>
+      <li>Benzer şekilde <code>if</code> içinde <code>return</code> varsa, <code>if</code>'e girilmediği yol için de mutlaka bir <code>return</code> bulunmalıdır.</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse101-ch6-q1">
+    <p class="quiz__q">Bir metodun dönüş tipi <code>boolean</code> ise aşağıdakilerden hangisi <strong>geçerli</strong> bir çağrıdır?</p>
+    <button class="quiz__opt"><code>int x = isPrime(7);</code><span class="why">boolean değer int değişkene atanamaz (incompatible types).</span></button>
+    <button class="quiz__opt" data-correct><code>if (isPrime(7)) System.out.println("Asal");</code><span class="why">boolean döndüren metot doğrudan if veya while koşulu içinde kullanılabilir.</span></button>
+    <button class="quiz__opt"><code>isPrime(7) = false;</code><span class="why">Metot çağrısı bir değişken değildir; atamanın sol tarafına yazılamaz.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="call-stack-stepper-sec" data-min="5">
+  <h2>Call Stack ve Pass-by-Value (Canlı Yığın İzleyici)</h2>
+  <p>Bir metot çağrıldığında JVM, <strong>Call Stack (Çağrı Yığını)</strong> üzerinde o metoda özel yeni bir aktivasyon kaydı (<em>stack frame</em>) açar. İlkel (primitive) değişkenler (<code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>) ve değişmez (<code>String</code>) nesneler <strong>değer kopyasıyla (pass-by-value)</strong> aktarılır: metot içindeki kopyayı değiştirmek <code>main</code> içindeki orijinal değişkeni etkilemez!</p>
+  <div id="stack-stepper"></div>
+  <div data-exam-ref="2024-final-q15"></div>
+  <div class="box box--intuition"><span class="box__label">Kimin değişkeni?</span>
+    <p>Çağrıyı durdurup her değişkenin yanına ait olduğu metodu yaz. <code>swap</code> içindeki iki değer yer değiştirince <code>main</code> içinde hangi satırın çalıştığını takip et.</p>
+  </div>
+</section>
+
+<section class="lsec" id="overloading-and-scope" data-min="4">
+  <h2>Method Overloading ve değişken kapsamı (Scope)</h2>
+  <p>Aynı sınıfta <strong>aynı ada</strong> sahip birden fazla metot tanımlanabilir (2019 Final T/F S29: <em>True!</em>), yeter ki <strong>parametre listeleri farklı</strong> olsun (sayı, tip veya tip sırası). Buna <strong>method overloading (aşırı yükleme)</strong> denir — örneğin 2024 Bütünleme'deki <code>range(int end)</code>, <code>range(int start, int end)</code> ve <code>range(int start, int end, int step)</code>.</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · Ambiguous Overloading (Belirsiz Çağrı)</span>
+    <p><code>max(int a, double b)</code> ve <code>max(double a, int b)</code> aynı sınıftayken <code>max(1, 2)</code> çağrılırsa iki metot da eşit derecede uygundur; derleyici <strong>ambiguous invocation</strong> derleme hatası verir (Ch 6 <code>AmbiguousOverloading.java</code>).</p>
+  </div>
+  <p><strong>Scope (Kapsam):</strong> Bir yerel değişken (local variable) yalnızca tanımlandığı <code>{ ... }</code> bloğunun sonuna kadar yaşar. <code>for (int i = 0; ...)</code> başlığında tanımlanan <code>i</code>, döngü dışında görünmez!</p>
+  <div class="quiz" id="cse101-ch6-q2">
+    <p class="quiz__q">Aynı sınıfta <code>public static int f(int x)</code> ve <code>public static double f(int x)</code> birlikte tanımlanırsa ne olur?</p>
+    <button class="quiz__opt">Geçerli bir method overloading örneğidir<span class="why">Overloading yalnızca parametre listesi farklıysa geçerlidir; burada her ikisi de tek int alır.</span></button>
+    <button class="quiz__opt" data-correct>Derleme hatası verir (duplicate method)<span class="why">Dönüş tipi metot imzasına dahil değildir! İki metodun imzası f(int) olarak birebir aynıdır.</span></button>
+    <button class="quiz__opt">Çalışma zamanında rastgele biri seçilir<span class="why">Java bu çakışmayı daha derleme aşamasında reddeder.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const code = [
+    "public static void main(String[] args) {",
+    "    int a = 1, b = 2;",
+    "    swap(a, b);",
+    "    System.out.println(a + \" \" + b);",
+    "}",
+    "public static void swap(int n1, int n2) {",
+    "    int temp = n1;",
+    "    n1 = n2;",
+    "    n2 = temp;",
+    "}"
+  ];
+  const frames = [];
+  const a = 1, b = 2;
+  const main = { fn: "main", vars: "a = " + a + ", b = " + b };
+  frames.push({ line: 1, stack: [main], caption: "main iki yerel değişken oluşturur." });
+  function swap(n1, n2) {
+    function record(line, caption, extra = "") {
+      const vars = "n1 = " + n1 + ", n2 = " + n2 + extra;
+      frames.push({ line, stack: [main, { fn: "swap", vars }], caption });
+    }
+    record(2, "Parametrelere a ve b değerleri kopyalanır.");
+    const temp = n1;
+    record(6, "İlk değeri sakla.", ", temp = " + temp);
+    n1 = n2;
+    record(7, "İkinci değeri ilk parametreye ata.", ", temp = " + temp);
+    n2 = temp;
+    record(8, "Sadece yerel kopyalar yer değiştirdi.", ", temp = " + temp);
+  }
+  swap(a, b);
+  frames.push({ line: 3, stack: [main], caption: "swap sona erdi. Ekran çıktısı " + a + " " + b });
+  const el = document.getElementById("stack-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Call Stack & Pass-by-Value İzleyici · TestPassByValue",
+      frames,
+      render(f, idx, stage) {
+        const stackHtml = f.stack.slice().reverse().map((fr, k) => {
+          const top = k === 0;
+          return `<div style="padding:10px 12px;border:2px solid ${top ? "var(--ok)" : "var(--border-strong)"};border-radius:8px;background:${top ? "var(--ok-bg)" : "var(--paper)"};margin-bottom:6px">
+            <div style="font-weight:700;font-family:var(--mono,monospace)">${fr.fn}() ${top ? "← aktif" : ""}</div>
+            <div style="font-family:var(--mono,monospace);font-size:.9rem;margin-top:2px">${fr.vars}</div>
+          </div>`;
+        }).join("");
+        stage.innerHTML =
+          `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:start">
+            <div>${Lab.codeView(code, f.line)}</div>
+            <div><div class="src" style="margin-bottom:6px">Call Stack (üstte en son çağrı)</div>${stackHtml}</div>
+          </div>`;
+      }
+    });
+  }
+})();
+</script>

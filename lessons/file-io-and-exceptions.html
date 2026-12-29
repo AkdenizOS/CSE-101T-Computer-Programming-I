@@ -1,0 +1,148 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 12 · Ch 12 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pptx/CSE101_Chapter_12_FileIO.pptx" target="_blank" rel="noopener noreferrer">Ch 12 Slayt (PPTX) ↗</a></span>
+  </div>
+  <h1>İstisna Yönetimi (<code>try-catch</code>) ve Dosya G/Ç (<code>File</code>, <code>Scanner</code>, <code>PrintWriter</code>)</h1>
+  <p class="lead"><code>try-catch-finally</code> akışı, checked exception'lar için <code>throws Exception</code>, <code>File</code> soyutlaması, <code>PrintWriter</code> tamponu ve 2024 Final hata ayıklama kalıpları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="exceptions-basics" data-min="5">
+  <h2><code>try</code>, <code>catch</code>, <code>finally</code> ve <code>throws</code></h2>
+  <p>Dosya bulunamadığında veya kullanıcı sayı yerine metin girdiğinde Java bir <strong>Exception (İstisna)</strong> nesnesi fırlatır. İstisnayı yakalayıp programın kontrollü devam etmesini sağlayan yapı <code>try-catch-finally</code>'dir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Üç Blok ve Checked Exception Zorunluluğu</span>
+    <ul>
+      <li><strong><code>try { ... }</code>:</strong> Hata fırlatma olasılığı olan kod buraya yazılır.</li>
+      <li><strong><code>catch (Exception e) { ... }</code>:</strong> <code>try</code> içinde eşleşen bir hata oluşursa çalışır; hata olmazsa atlanır.</li>
+      <li><strong><code>finally { ... }</code>:</strong> Hata <em>olsa da olmasa da</em> her durumda çalışır (örneğin açık kaynakları kapatmak için — CSE 102 Örnek Vize S2).</li>
+      <li><strong>Checked Exception:</strong> <code>FileNotFoundException</code> gibi denetlenen istisnalar için derleyici iki yoldan birini zorunlu kılar: ya <strong><code>try-catch</code></strong> bloğu ya da metot imzasına <strong><code>throws Exception</code></strong> eklemek (2024 Final S11).</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2024-final-q11"></div>
+  <div class="box box--intuition"><span class="box__label">Akış nereden sürer?</span>
+    <p>Bir hata yakalandığında Java, hatayı üreten satırı tekrar denemez. Uygun <code>catch</code> bloğuna geçer. $10 / 0$ işleminden sonraki yazdırma satırı aynı <code>try</code> içindeyse atlanır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="file-scanner-printwriter" data-min="5">
+  <h2><code>File</code>, <code>PrintWriter</code> (yazma) ve <code>Scanner</code> (okuma)</h2>
+  <p><code>java.io.File</code> bir dosyanın yolunu ve özelliklerini (<code>exists()</code>, <code>length()</code>, <code>canRead()</code>) temsil eder; tek başına okuma veya yazma yapmaz.</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · "Var Olmayan Dosyayı Açmak Her Zaman Hata Verir" → YANLIŞ!</span>
+    <ul>
+      <li><code>File f = new File("yok.txt");</code> → Hata <strong>vermez</strong> ve diske dosya <strong>oluşturmaz</strong> (2024 Final S16 &amp; Bütünleme S8!).</li>
+      <li><code>PrintWriter out = new PrintWriter(f);</code> → Dosya yoksa <strong>yenisini oluşturur</strong>; varsa üzerine yazar. İş bitince mutlaka <strong><code>out.close();</code></strong> çağrılmalıdır (veya <code>try (PrintWriter out = new PrintWriter(f)) { ... }</code> <em>try-with-resources</em> kullanılır), yoksa arabellek diske yazılmaz!</li>
+      <li><code>Scanner in = new Scanner(f);</code> → Dosya yoksa <strong><code>FileNotFoundException</code></strong> fırlatır. Dosya sonuna kadar okumak için <code>while (in.hasNext())</code> döngüsü kullanılır.</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2024-final-q10"></div>
+</section>
+
+<section class="lsec" id="file-io-stepper-sec" data-min="5">
+  <h2>Canlı Akış: <code>students.txt</code> → <code>FinalGrades.txt</code> ve <code>try-catch-finally</code></h2>
+  <p>Hem Assignment 4 hem de 2024 Final &amp; Bütünleme'nin "Find and Fix the Error" bölümü aynı senaryoyu işler: bir not dosyasını <code>Scanner</code> ile oku, ağırlıklı ortalamayı hesapla ve <code>PrintWriter</code> ile yeni dosyaya yaz. Aşağıdaki adımlayıcıda normal akış ile istisna akışının farkını izle:</p>
+  <div id="io-stepper"></div>
+  <div class="box box--example"><span class="box__label">Sınav İpucu · 2024 Final &amp; Bütünleme "Find &amp; Fix Error" Kontrol Listesi</span>
+    <ul>
+      <li><code>illegal start of expression</code> → Genellikle <code>main</code> metodunun kapanan <code>}</code> parantezi eksiktir (Compiler error).</li>
+      <li><code>possible lossy conversion from double to int</code> → Metot dönüş tipi <code>int</code> bırakılmış ama <code>double</code> döndürülüyor (Compiler error).</li>
+      <li><code>missing return statement</code> → <code>return</code> yerine <code>System.out.print</code> yazılmış (Compiler error).</li>
+      <li><code>InputMismatchException</code> → Dosyada metin varken <code>nextDouble()</code> veya <code>nextInt()</code> çağrılmış (Run-time error).</li>
+      <li>Program bitmiyor ve çıktı dosyası boş → <code>while (input.hasNext());</code> sonundaki noktalı virgül (Logical error).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lsec" id="file-io-quiz" data-min="4">
+  <h2>Kontrol soruları</h2>
+  <div class="quiz" id="cse101-ch12-q1">
+    <p class="quiz__q">Aşağıdaki <code>try-catch-finally</code> bloğunda <code>10 / 0</code> çalıştırıldığında ekrana ne yazdırılır?<br><code>try { int x = 10 / 0; System.out.print("A "); } catch (ArithmeticException e) { System.out.print("B "); } finally { System.out.print("C"); }</code></p>
+    <button class="quiz__opt"><code>A C</code><span class="why">10 / 0 istisna fırlattığı anda try içindeki kalan satırlar ("A ") atlanır.</span></button>
+    <button class="quiz__opt" data-correct><code>B C</code><span class="why">10 / 0 ArithmeticException fırlatır → catch bloğu "B " yazdırır → finally her koşulda çalışarak "C" yazdırır.</span></button>
+    <button class="quiz__opt">Yalnızca <code>B</code><span class="why">finally bloğu istisna yakalansa da her zaman yürütülür.</span></button>
+  </div>
+  <div class="quiz" id="cse101-ch12-q2">
+    <p class="quiz__q"><code>students.txt</code> dosyasında her satırda ad ve 5 ondalıklı not var: <code>Ada 90 85 80 75 95</code>. İlk token olan <code>"Ada"</code> metnini <code>in.nextDouble()</code> ile okumaya çalışırsak ne tür bir hata oluşur? (2024 Bütünleme S22)</p>
+    <button class="quiz__opt">Derleme hatası (Compiler error)<span class="why">Derleyici dosya içeriğini derleme anında bilemez; kod sözdizimi olarak geçerlidir.</span></button>
+    <button class="quiz__opt" data-correct>Çalışma zamanı hatası (Run-time error: <code>InputMismatchException</code>)<span class="why">Kod derlenir ve çalışır, ancak Scanner beklediği double yerine "Ada" görünce InputMismatchException fırlatır.</span></button>
+    <button class="quiz__opt">Mantıksal hata (Logical error)<span class="why">Program sessizce yanlış sonuç üretmez, istisna fırlatarak çöker; bu run-time error tanımıdır.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const code = [
+    "try {",
+    "    Scanner in = new Scanner(new File(\"students.txt\"));",
+    "    PrintWriter out = new PrintWriter(\"FinalGrades.txt\");",
+    "    while (in.hasNext()) {",
+    "        String name = in.next();",
+    "        double score = in.nextDouble();",
+    "        out.println(name + \" \" + score);",
+    "    }",
+    "    in.close(); out.close();",
+    "} catch (FileNotFoundException e) {",
+    "    System.out.println(\"Dosya bulunamadi!\");",
+    "} finally {",
+    "    System.out.println(\"Islem tamamlandi.\");",
+    "}"
+  ];
+  const frames = [];
+  function simulate(input) {
+    const log = [];
+    let buf = "—";
+    function record(line, state, caption) {
+      frames.push({ line, state, badge: input === null ? "bad" : "ok", buf, log: log.slice(), caption });
+    }
+    try {
+      record(1, "Giriş", input === null ? "Bu kez students.txt bulunamıyor." : "Girdi satırı " + input);
+      if (input === null) throw new Error("Dosya bulunamadi!");
+      buf = "(boş)";
+      record(2, "Yazma", "FinalGrades.txt yazmak için açılır.");
+      const [name, score] = input.split(" ");
+      buf = name + " " + Number(score);
+      record(6, "Tampon", "İsim ve puan aynı satıra yazılır.");
+      buf = "Kaydedildi";
+      record(8, "Kapatma", "close() bekleyen veriyi dosyaya aktarır.");
+    } catch (error) {
+      log.push(error.message);
+      record(10, "catch", "Girdi açılamadığı için çıktı dosyası oluşturulmadı.");
+    } finally {
+      log.push("Islem tamamlandi.");
+      record(12, "finally", "Her iki yürütme yolunda da son mesaj yazılır.");
+    }
+  }
+  simulate("Ada 87.5");
+  simulate(null);
+  const el = document.getElementById("io-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Dosya G/Ç ve try-catch-finally Akış İzleyici",
+      frames,
+      render(f, idx, stage) {
+        const border = f.badge === "ok" ? "var(--ok)" : "var(--bad)";
+        const bg = f.badge === "ok" ? "var(--ok-bg)" : "var(--bad-bg)";
+        stage.innerHTML =
+          `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:start">
+            <div>${Lab.codeView(code, f.line)}</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="padding:10px;border:2px solid ${border};border-radius:8px;background:${bg}">
+                <strong>${f.state}</strong>
+              </div>
+              <div style="padding:10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--paper)">
+                <div class="src">Çıktı Dosyası Durumu</div>
+                <code>${f.buf}</code>
+              </div>
+              <div style="padding:10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--paper);font-family:var(--mono,monospace);font-size:.9rem">
+                <div class="src">Konsol</div>
+                ${f.log.length ? f.log.map(l => `<div>${l}</div>`).join("") : '<span class="src">(boş)</span>'}
+              </div>
+            </div>
+          </div>`;
+      }
+    });
+  }
+})();
+</script>

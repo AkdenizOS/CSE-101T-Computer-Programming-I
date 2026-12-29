@@ -1,0 +1,904 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+ "version": 2,
+ "groups": [
+  {
+   "id": "2024-final",
+   "title": "2024 Güz Finali (Çıkmış)",
+   "note": "26 Aralık 2024 tarihinde yapılan CSE 101T final sınavından doğrulanmış sorular.",
+   "exam": "final",
+   "primary": true
+  },
+  {
+   "id": "2024-butunleme",
+   "title": "2024 Güz Bütünleme (Çıkmış)",
+   "note": "13 Ocak 2025 tarihinde yapılan CSE 101T bütünleme sınavından doğrulanmış sorular.",
+   "exam": "butunleme"
+  },
+  {
+   "id": "ornek-sinavlar",
+   "title": "Örnek Vize, Final ve Quiz 1 (Hoca Kaynaklı)",
+   "note": "Joseph Ledet'in paylaştığı Örnek Vize, 2019 Güz Örnek Final ve 2023 Güz Quiz 1 çözümlerinden doğrulanmış sorular.",
+   "exam": "vize"
+  },
+  {
+   "id": "alistirma",
+   "title": "Konu Alıştırmaları (CSE 101T Slaytları)",
+   "note": "Ders slaytları ve ödevleri temel alınarak hazırlanmış özgün kavram kontrol soruları (çıkmış sınav sorusu değildir).",
+   "exam": "practice"
+  }
+ ],
+ "topics": [
+  {
+   "id": "intro-and-elementary",
+   "title": "Giriş, Değişkenler ve Operatörler",
+   "category": "Vize · Ch 1–2",
+   "lesson": "intro-and-elementary"
+  },
+  {
+   "id": "selections-and-logic",
+   "title": "Seçim Yapıları ve Mantıksal Operatörler",
+   "category": "Vize · Ch 3",
+   "lesson": "selections-and-logic"
+  },
+  {
+   "id": "math-char-string",
+   "title": "Math, char ve String İşlemleri",
+   "category": "Vize · Ch 4",
+   "lesson": "math-char-string"
+  },
+  {
+   "id": "loops-and-iteration",
+   "title": "Döngüler ve Çıktı İzleme",
+   "category": "Vize · Ch 5",
+   "lesson": "loops-and-iteration"
+  },
+  {
+   "id": "methods-and-scope",
+   "title": "Metotlar, Call Stack ve Overloading",
+   "category": "Vize · Ch 6",
+   "lesson": "methods-and-scope"
+  },
+  {
+   "id": "arrays-1d",
+   "title": "Tek Boyutlu Diziler",
+   "category": "Final · Ch 7",
+   "lesson": "arrays-1d"
+  },
+  {
+   "id": "arrays-2d",
+   "title": "Çok Boyutlu Diziler (2D)",
+   "category": "Final · Ch 8",
+   "lesson": "arrays-2d"
+  },
+  {
+   "id": "file-io-and-exceptions",
+   "title": "İstisnalar ve Dosya G/Ç",
+   "category": "Final · Ch 12",
+   "lesson": "file-io-and-exceptions"
+  },
+  {
+   "id": "recursion",
+   "title": "Özyineleme (Recursion)",
+   "category": "Final · Ch 18",
+   "lesson": "recursion"
+  }
+ ],
+ "papers": [
+  {
+   "id": "2024-fall-final",
+   "title": "2024 Güz Final Sınavı (Moodle Çıktısı & Doğru Cevaplar)",
+   "term": "2024-2025 Fall",
+   "exam": "final",
+   "file": "exams/archive/2024-fall-final.pdf",
+   "note": "26 Aralık 2024 · MC, T/F, boşluk doldurma ve Find & Fix Error bölümleri."
+  },
+  {
+   "id": "2024-fall-butunleme",
+   "title": "2024 Güz Bütünleme Sınavı (Moodle Çıktısı & Doğru Cevaplar)",
+   "term": "2024-2025 Fall",
+   "exam": "butunleme",
+   "file": "exams/archive/2024-fall-butunleme.pdf",
+   "note": "13 Ocak 2025 · MC, T/F, izleme, range hata analizi ve Kaprekar kodlama."
+  },
+  {
+   "id": "2019-fall-final-example",
+   "title": "2019 Güz Örnek Final Sınavı",
+   "term": "2019-2020 Fall",
+   "exam": "final",
+   "file": "exams/archive/2019-fall-final-example.pdf",
+   "note": "Joseph Ledet · Çoktan seçmeli, T/F, doğruluk tablosu ve Find & Fix Error."
+  },
+  {
+   "id": "midterm-example-solutions",
+   "title": "Örnek Vize Sınavı (Çözümlü)",
+   "term": "Örnek sınav · dönem belirtilmemiş",
+   "exam": "vize",
+   "file": "exams/archive/midterm-example-solutions.pdf",
+   "note": "MC, T/F, eşleştirme, hata bulma, çıktı izleme ve kısa program çözümleri."
+  },
+  {
+   "id": "2023-fall-quiz1",
+   "title": "2023 Güz Quiz 1",
+   "term": "2023-2024 Fall",
+   "exam": "quiz",
+   "file": "exams/archive/2023-fall-quiz1.pdf",
+   "solutionFile": "exams/archive/2023-fall-quiz1-solutions.pdf",
+   "note": "Tanımlayıcılar, tamsayı bölmesi/kalan, doğruluk tablosu ve if-else kodlama."
+  },
+  {
+   "id": "2023-fall-quiz2",
+   "title": "2023 Güz Quiz 2 (Taranmış)",
+   "term": "2023-2024 Fall",
+   "exam": "quiz",
+   "file": "exams/archive/2023-fall-quiz2.pdf",
+   "note": "Sınıf içi kâğıt quiz taraması."
+  },
+  {
+   "id": "2023-fall-quiz3",
+   "title": "2023 Güz Quiz 3 (Taranmış)",
+   "term": "2023-2024 Fall",
+   "exam": "quiz",
+   "file": "exams/archive/2023-fall-quiz3.pdf",
+   "note": "Sınıf içi kâğıt quiz taraması."
+  },
+  {
+   "id": "cse102-2018-midterm-example",
+   "title": "Referans: CSE 102 — 2018 Örnek Vize (Çözümlü)",
+   "term": "2017-2018 Spring",
+   "exam": "other",
+   "file": "exams/archive/cse102-2018-midterm-example-sol.pdf",
+   "note": "Orijinal vize çalışma klasöründen korunan referans CSE 102 kâğıdı (try/catch/finally ve recursion bölümleri CSE 101T ile ortaktır)."
+  }
+ ],
+ "questions": [
+  {
+   "id": "2024-final-q1",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["intro-and-elementary", "math-char-string"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S1",
+   "number": "Soru 1",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=1",
+   "ref": "2024 Güz Finali · S1",
+   "stem": "What will be the value of the following expression? Math.pow(2, 3 % 1) * (6 / 5 + 5 * 5 - 4 / 8 * 2)",
+   "options": ["0.0", "25.0", "26.0", "200.0", "None of the above"],
+   "answer": 2,
+   "why": "3 % 1 = 0 olduğundan Math.pow(2, 0) = 1.0 döner. Parantez içinde tamsayı bölmesi uygulanır: 6 / 5 = 1, 5 * 5 = 25, 4 / 8 = 0 ve 0 * 2 = 0. Toplam: 1 + 25 - 0 = 26. Sonuç: 1.0 * 26 = 26.0."
+  },
+  {
+   "id": "2024-final-q4",
+   "type": "open",
+   "group": "2024-final",
+   "topics": ["math-char-string"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S4 (Çoklu Seçim)",
+   "number": "Soru 4",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=3",
+   "ref": "2024 Güz Finali · S4",
+   "stem": "Which of the following String methods returns an integer (all correct answers must be selected)? (a) replace()  (b) length()  (c) indexOf()  (d) toLowerCase()",
+   "hints": [
+    "Hangi metotlar karakter sayısı ya da konum (indeks) döndürür, hangileri yeni bir String döndürür?"
+   ],
+   "solution": "Doğru cevaplar: length() ve indexOf(). length() dizginin karakter sayısını (int), indexOf() aranan karakter/alt dizginin ilk indeksini (bulunamazsa -1, int) döndürür. replace() ve toLowerCase() ise yeni bir String döndürür."
+  },
+  {
+   "id": "2024-final-q5",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["loops-and-iteration"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S5",
+   "number": "Soru 5",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=3",
+   "ref": "2024 Güz Finali · S5",
+   "stem": "What will be the value of i after the loop finishes? int i = 1; while (i < 2024) { System.out.println(i); i += 1; }",
+   "options": ["0", "2023", "2024", "2025", "Cannot be determined"],
+   "answer": 2,
+   "why": "i = 2023 iken koşul (2023 < 2024) doğrudur, 2023 yazdırılır ve i 2024 olur. Bir sonraki kontrolde 2024 < 2024 yanlış olduğundan döngü i = 2024 iken sonlanır."
+  },
+  {
+   "id": "2024-final-q6",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["loops-and-iteration"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S6",
+   "number": "Soru 6",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=4",
+   "ref": "2024 Güz Finali · S6",
+   "stem": "Using the loop int i = 1; while (i < 2024) { System.out.println(i); i += 1; }, how many times will the loop execute?",
+   "options": ["0", "2023", "2024", "2025", "Cannot be determined"],
+   "answer": 1,
+   "why": "i değeri 1'den başlayıp 2023 dahil (1, 2, ..., 2023) her değer için gövdeye girer. Toplam yürütme sayısı 2023 - 1 + 1 = 2023'tür."
+  },
+  {
+   "id": "2024-final-q7",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["selections-and-logic"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S7",
+   "number": "Soru 7",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=4",
+   "ref": "2024 Güz Finali · S7",
+   "stem": "Given int zero = 0, one = 1, two = 2, three = 3;, which expression evaluates to true?",
+   "options": [
+    "(zero = 0) == (one = 1)",
+    "(two = 3) == (three = 2)",
+    "(zero == 1) == (one == 1)",
+    "(two == 2) == (three == 3)",
+    "None of these evaluates to true"
+   ],
+   "answer": 3,
+   "why": "a ve b şıklarında tek '=' atama operatörüdür: (0 == 1) ve (3 == 2) false verir. c şıkkında (false == true) false verir. Yalnızca d şıkkında (true == true) true sonucunu verir."
+  },
+  {
+   "id": "2024-final-q8",
+   "type": "open",
+   "group": "2024-final",
+   "topics": ["arrays-1d", "methods-and-scope"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S8 (Boşluk Doldurma · 7 puan)",
+   "number": "Soru 8",
+   "points": 7,
+   "lang": "tr",
+   "paper": "exams/archive/2024-fall-final.pdf#page=5",
+   "ref": "2024 Güz Finali · S8",
+   "stemHtml": "<p>İki tamsayıyı bölüp ilk elemanı bölüm (quotient), ikinci elemanı kalan (remainder) olan 2 elemanlı bir dizi döndüren metodu tamamlayın:</p><pre><code>public static _____ divide(_____ a, _____ b) {\n    _____ new _____ { a ___ b, a ___ b };\n}</code></pre>",
+   "hints": [
+    "Metot iki int parametre alır ve int[] tipinde anonim dizi döndürür.",
+    "Tamsayı bölmesi '/' ile, kalan '%' ile hesaplanır."
+   ],
+   "solutionHtml": "<pre><code>public static int[] divide(int a, int b) {\n    return new int[] { a / b, a % b };\n}</code></pre><p>Anonim dizi söz diziminde (<code>new int[] { ... }</code>) köşeli parantez içine boyut yazılmaz.</p>"
+  },
+  {
+   "id": "2024-final-q9",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["arrays-1d", "methods-and-scope"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S9",
+   "number": "Soru 9",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=5",
+   "ref": "2024 Güz Finali · S9",
+   "stem": "Assuming division(int a, int b) returns an int[] of length 2, which of the following is a valid way to use it in a boolean expression?",
+   "options": [
+    "division(1, 1) = 1;",
+    "division(4, 1).length == 2",
+    "int[] arr = division(100, 10);",
+    "int a = division(3, 5);"
+   ],
+   "answer": 1,
+   "why": "division(4, 1) bir int[] döndürür; .length alanı 2 değerini verir ve '== 2' karşılaştırması boolean (true) üretir. Diğerleri atama deyimidir veya tip uyumsuzluğu (int vs int[]) oluşturur."
+  },
+  {
+   "id": "2024-final-q10",
+   "type": "open",
+   "group": "2024-final",
+   "topics": ["file-io-and-exceptions", "arrays-1d"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S10 (Dosyaya Yazma · 5 puan)",
+   "number": "Soru 10",
+   "points": 5,
+   "lang": "tr",
+   "paper": "exams/archive/2024-fall-final.pdf#page=6",
+   "ref": "2024 Güz Finali · S10",
+   "stemHtml": "<p>İki dizideki ad ve yaş bilgilerini <code>people.log</code> dosyasına yazan kodu tamamlayın:</p><pre><code>_____ name = {\"Albert Einstein\", \"Blaise Pascal\", \"Charles Darwin\"};\n_____ age = {76, 39, 73};\n_____ f = new _____(\"people.log\");\nPrintWriter output = new PrintWriter(f);\nfor (int i = 0; i &lt; name._____; i++)\n    _____.println(name[i] + \" - \" + age[i]);\noutput._____();</code></pre>",
+   "hints": [
+    "Dizilerde eleman sayısı parantezsiz .length ile alınır.",
+    "PrintWriter arabellekteki veriyi diske aktarmak için mutlaka kapatılmalıdır."
+   ],
+   "solutionHtml": "<pre><code>String[] name = {\"Albert Einstein\", \"Blaise Pascal\", \"Charles Darwin\"};\nint[] age = {76, 39, 73};\nFile f = new File(\"people.log\");\nPrintWriter output = new PrintWriter(f);\nfor (int i = 0; i &lt; name.length; i++)\n    output.println(name[i] + \" - \" + age[i]);\noutput.close();</code></pre>"
+  },
+  {
+   "id": "2024-final-q11",
+   "type": "open",
+   "group": "2024-final",
+   "topics": ["file-io-and-exceptions"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S11 (Checked Exception)",
+   "number": "Soru 11",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=7",
+   "ref": "2024 Güz Finali · S11",
+   "stem": "PrintWriter output = new PrintWriter(f); will not compile in a typical method without handling a possible FileNotFoundException. What are the two valid ways to satisfy the compiler?",
+   "hints": [
+    "Checked exception'lar ya o metot içinde yakalanır ya da çağırana bildirilir."
+   ],
+   "solution": "İki geçerli yol vardır: (1) İlgili kodu bir try-catch bloğu içine almak, (2) Metot imzasına 'throws Exception' (veya 'throws FileNotFoundException') eklemek."
+  },
+  {
+   "id": "2024-final-q15",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["methods-and-scope", "arrays-1d"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S15 (T/F)",
+   "number": "Soru 15",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=9",
+   "ref": "2024 Güz Finali · S15",
+   "stem": "True or False: When we pass a primitive type or an immutable object (like String) to a method, changing the parameter variable does not change the caller's variable. However, if we pass an array, changing individual array elements IS seen in the calling program.",
+   "options": ["True (Doğru)", "False (Yanlış)"],
+   "answer": 0,
+   "why": "Java her zaman pass-by-value çalışır. İlkel tiplerde değerin kendisi kopyalanır; dizilerde ise bellek referansı kopyalandığı için metot içinden dizi elemanlarına yapılan yazmalar çağırandaki aynı diziyi etkiler."
+  },
+  {
+   "id": "2024-final-q16",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["file-io-and-exceptions"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S16 (T/F)",
+   "number": "Soru 16",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=9",
+   "ref": "2024 Güz Finali · S16",
+   "stem": "True or False: If we try to open a file that does not exist, an error will happen.",
+   "options": ["True (Doğru)", "False (Yanlış)"],
+   "answer": 1,
+   "why": "Yanlış! new File(\"yok.txt\") yalnızca bir yol soyutlamasıdır, hata fırlatmaz; new PrintWriter(file) ise dosya yoksa yenisini oluşturur. Hata (FileNotFoundException) ancak var olmayan dosyayı Scanner ile okumaya çalışırken oluşur."
+  },
+  {
+   "id": "2024-final-q17",
+   "type": "mcq",
+   "group": "2024-final",
+   "topics": ["loops-and-iteration"],
+   "exam": "final",
+   "label": "2024 Güz Finali · S17 (T/F)",
+   "number": "Soru 17",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-final.pdf#page=9",
+   "ref": "2024 Güz Finali · S17",
+   "stem": "True or False: A while loop will always execute at least once.",
+   "options": ["True (Doğru)", "False (Yanlış)"],
+   "answer": 1,
+   "why": "Yanlış! while döngüsü ön-koşulludur (pre-test): koşul ilk anda false ise gövde 0 kez çalışır. En az bir kez çalışması garanti olan döngü do-while'dır."
+  },
+  {
+   "id": "2024-but-q1",
+   "type": "mcq",
+   "group": "2024-butunleme",
+   "topics": ["intro-and-elementary"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · S1",
+   "number": "Soru 1",
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=1",
+   "ref": "2024 Güz Bütünleme · S1",
+   "stem": "What will be the value of the following expression? Math.pow(2, 3 % 1) * (5 / 4 + 5 * 5 - 4 / 8 * 2)",
+   "options": ["0.0", "25.25", "26.0", "202.0", "None of the above"],
+   "answer": 2,
+   "why": "3 % 1 = 0 -> Math.pow(2, 0) = 1.0. Tamsayı bölmesi nedeniyle 5 / 4 = 1 ve 4 / 8 = 0 olur. Parantez içi 1 + 25 - 0 = 26; sonuç 1.0 * 26 = 26.0."
+  },
+  {
+   "id": "2024-but-q3",
+   "type": "open",
+   "group": "2024-butunleme",
+   "topics": ["recursion"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · S3 (Özyineleme Bileşenleri)",
+   "number": "Soru 3",
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=2",
+   "ref": "2024 Güz Bütünleme · S3",
+   "stem": "Select all parts of a recursive method definition: (a) Recursive Call  (b) Base Case  (c) Convergence  (d) n - 1",
+   "hints": [
+    "Özyinelemeli bir metodun sonlanıp doğru sonuç üretebilmesi için hangi 3 yapısal öğe şarttır?"
+   ],
+   "solution": "Doğru cevaplar: Recursive Call (özyinelemeli çağrı), Base Case (durma koşulu) ve Convergence (durma koşuluna yakınsama). 'n - 1' zorunlu değildir; yakınsama n / 2, n / 10 veya s.substring(1) ile de sağlanabilir."
+  },
+  {
+   "id": "2024-but-q5",
+   "type": "mcq",
+   "group": "2024-butunleme",
+   "topics": ["loops-and-iteration"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · S5",
+   "number": "Soru 5",
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=2",
+   "ref": "2024 Güz Bütünleme · S5",
+   "stem": "What will be the value of i after the loop finishes? int i; for (i = 1; i <= 2024; i++) System.out.println(i);",
+   "options": ["0", "1", "2", "2023", "2024", "2025", "Cannot be determined"],
+   "answer": 5,
+   "why": "i = 2024 iken 2024 <= 2024 doğrudur, gövde çalışır (toplam 2024 kez) ve i++ ile i = 2025 olur. 2025 <= 2024 yanlış olduğundan döngü i = 2025 ile biter."
+  },
+  {
+   "id": "2024-but-q10",
+   "type": "mcq",
+   "group": "2024-butunleme",
+   "topics": ["loops-and-iteration"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · S10 (T/F)",
+   "number": "Soru 10",
+   "lang": "en",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=4",
+   "ref": "2024 Güz Bütünleme · S10",
+   "stem": "True or False: The statement while(true) { ... } will ALWAYS result in an infinite loop.",
+   "options": ["True (Doğru)", "False (Yanlış)"],
+   "answer": 1,
+   "why": "Yanlış! Döngü gövdesi içinde koşullu bir break, return veya System.exit(0) bulunursa while(true) döngüsü sonlanabilir."
+  },
+  {
+   "id": "2024-but-q12",
+   "type": "open",
+   "group": "2024-butunleme",
+   "topics": ["loops-and-iteration", "math-char-string"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · S12–14 (Döngü & String İzleme)",
+   "number": "Soru 12–14",
+   "lang": "tr",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=5",
+   "ref": "2024 Güz Bütünleme · S12–14",
+   "stemHtml": "<p>Aşağıdaki kod çalıştırıldıktan sonra (a) <code>i</code>'nin son değeri, (b) döngünün toplam kaç kez çalıştığı ve (c) ekrana yazdırılan son değer nedir?</p><pre><code>String s = \"I have a bad feeling about this\";\nint i = 0;\nwhile (s.charAt(i) != 'i' &amp;&amp; i &lt; s.length())\n    System.out.println(i++);</code></pre>",
+   "hints": [
+    "Karakterleri 0'dan başlayarak sayın (boşluklar da birer karakterdir!). İlk küçük 'i' harfi \"feeling\" kelimesindedir.",
+    "i++ (post-increment) önce eski değeri yazdırır, sonra i'yi 1 artırır."
+   ],
+   "solutionHtml": "<p><code>\"I have a bad feeling about this\"</code> dizgisinde ilk <code>'i'</code> harfi <strong>17. indekstedir</strong> (<code>0:'I', 1:' ', ..., 16:'l', 17:'i'</code>).</p><ul><li>Döngü <code>i = 0, 1, ..., 16</code> için toplam <strong>17 kez</strong> çalışır.</li><li><code>i++</code> yüzünden ekrana yazdırılan son değer <strong>16</strong>'dır.</li><li><code>i = 17</code> olduğunda <code>s.charAt(17) != 'i'</code> yanlış olur ve döngü <strong>i = 17</strong> ile sonlanır.</li></ul>"
+  },
+  {
+   "id": "2024-but-q31",
+   "type": "open",
+   "group": "2024-butunleme",
+   "topics": ["arrays-1d", "methods-and-scope"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · S31, 34–35 (range Metodu & Hata Analizi)",
+   "number": "Soru 31, 34–35",
+   "lang": "tr",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=11",
+   "ref": "2024 Güz Bütünleme · S31, 34–35",
+   "stemHtml": "<p>Başlangıcı dahil, bitişi hariç tutan ve <code>int[]</code> döndüren <code>range(start, end, step)</code> metodunun Java bildirimini yazın. Üç parametre de tam sayıdır. Ardından <code>range(5, 10)</code> çağrısında ikinci öğrencinin kodunun (s. 12) ne üreteceğini bulun:</p><pre><code>public static int[] range(int start, int end) {\n    int[] arr = new int[end];\n    for (int i = 0; i &lt; end; i++)\n        arr[i] = start + i;\n    return arr;\n}</code></pre>",
+   "hints": [
+    "Dizi boyutu end değil, (end - start) olmalıdır.",
+    "arr boyutu end=10 olduğunda döngü i=0..9 boyunca 10 eleman doldurur."
+   ],
+   "solutionHtml": "<p><strong>Doğru imza:</strong> <code>public static int[] range(int start, int end, int step)</code></p><p><strong>Hatalı Student 2 analizi:</strong> <code>range(5, 10)</code> için beklenen <code>[5, 6, 7, 8, 9]</code> iken, dizi boyutu <code>end - start</code> yerine <code>end = 10</code> alındığı için <code>[5, 6, 7, 8, 9, 10, 11, 12, 13, 14]</code> döndürür.</p>"
+  },
+  {
+   "id": "2024-but-kaprekar",
+   "type": "open",
+   "group": "2024-butunleme",
+   "topics": ["arrays-2d", "arrays-1d", "methods-and-scope"],
+   "exam": "butunleme",
+   "label": "2024 Güz Bütünleme · Kaprekar Sayısı (parts alt sorusu)",
+   "number": "Kodlama Bölümü",
+   "lang": "tr",
+   "paper": "exams/archive/2024-fall-butunleme.pdf#page=14",
+   "ref": "2024 Güz Bütünleme · Kaprekar",
+   "stemHtml": "<p>Bir $N$ sayısının karesi iki sıfır-olmayan parçaya ayrıldığında toplamı $N$'ye eşit oluyorsa $N$ bir <strong>Kaprekar sayısıdır</strong> (örn. $45^2 = 2025$ ve $20 + 25 = 45$; ama $10^2 = 100$ için $10 + 0$ geçersizdir çünkü ikinci parça $0$). Pozitif bir tam sayının tüm iki-parçalı bölmelerini <code>int[][]</code> olarak döndüren <code>parts(int n)</code> metodunu tasarlayın.</p>",
+   "hints": [
+    "d basamaklı bir sayıyı iki parçaya bölmenin d - 1 yolu vardır (10, 100, ..., 10^(d-1) ile bölme ve mod).",
+    "Her satır 2 elemanlıdır: { n / div, n % div }."
+   ],
+   "solutionHtml": "<pre><code>public static int[][] parts(int n) {\n    int digits = String.valueOf(n).length();\n    int[][] res = new int[digits - 1][2];\n    int div = 10;\n    for (int i = digits - 2; i &gt;= 0; i--) {\n        res[i][0] = n / div;\n        res[i][1] = n % div;\n        div *= 10;\n    }\n    return res;\n}</code></pre><p>Örneğin <code>parts(2025)</code> → <code>{{2, 25}, {20, 25}, {202, 5}}</code> üretir. Ardından <code>isKaprekar(n)</code>, <code>parts(n * n)</code> satırlarında <code>p[0] &gt; 0 &amp;&amp; p[1] &gt; 0 &amp;&amp; p[0] + p[1] == n</code> koşulunu kontrol eder.</p>"
+  },
+  {
+   "id": "2023-quiz1-q2",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["intro-and-elementary"],
+   "exam": "quiz",
+   "label": "2023 Güz Quiz 1 · S2",
+   "number": "Soru 2",
+   "points": 4,
+   "lang": "en",
+   "paper": "exams/archive/2023-fall-quiz1-solutions.pdf#page=1",
+   "ref": "2023 Güz Quiz 1 · S2",
+   "stem": "Suppose that you have created source code for a program. The program compiles and runs without problems, but produces incorrect results. What type of error is this?",
+   "options": [
+    "Logical error",
+    "Compile-time error",
+    "Run-time error",
+    "All of the above",
+    "None of the above"
+   ],
+   "answer": 0,
+   "why": "Program hatasız derlenip çökmeden bitiyor ama yanlış sonuç üretiyorsa bu bir Mantıksal Hata (Logical error)'dır."
+  },
+  {
+   "id": "2023-quiz1-q4",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["intro-and-elementary"],
+   "exam": "quiz",
+   "label": "2023 Güz Quiz 1 · S4",
+   "number": "Soru 4",
+   "points": 4,
+   "lang": "en",
+   "paper": "exams/archive/2023-fall-quiz1-solutions.pdf#page=1",
+   "ref": "2023 Güz Quiz 1 · S4",
+   "stem": "What will be the value of myVal after executing: myVal = 13 / 5 + 13 % 5;",
+   "options": ["4", "5", "5.2", "5.6", "true", "false", "None of the above"],
+   "answer": 1,
+   "why": "İki operand da int olduğundan 13 / 5 = 2 (tamsayı bölmesi) ve 13 % 5 = 3 (kalan). Toplam 2 + 3 = 5 olur."
+  },
+  {
+   "id": "midterm-ex-q3",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["intro-and-elementary"],
+   "exam": "vize",
+   "label": "Örnek Vize · S3",
+   "number": "Soru 3",
+   "lang": "en",
+   "paper": "exams/archive/midterm-example-solutions.pdf#page=1",
+   "ref": "Örnek Vize · S3",
+   "stem": "What will be the value of the following expression? 25.0 / 4 + 3 * (2 + 14 / 5)",
+   "options": ["15", "18", "18.25", "20.4", "37"],
+   "answer": 2,
+   "why": "Önce parantez içi: 14 / 5 = 2 (tamsayı bölmesi), 2 + 2 = 4. Sonra 25.0 / 4 = 6.25 (double) ve 3 * 4 = 12. Toplam: 6.25 + 12 = 18.25."
+  },
+  {
+   "id": "midterm-ex-q7",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["selections-and-logic"],
+   "exam": "vize",
+   "label": "Örnek Vize · S7 (Short-Circuit & ++)",
+   "number": "Soru 7",
+   "lang": "en",
+   "paper": "exams/archive/midterm-example-solutions.pdf#page=2",
+   "ref": "Örnek Vize · S7",
+   "stem": "Assume int sum = 0, total = 0;. The body of which if statement will be executed?",
+   "options": [
+    "if (3 < 2 && total > 0 || sum++ == total)",
+    "if (3 < 2 && total > 0 || ++sum == total)",
+    "if (total > 0 || 3 < 2 && sum++ == total)",
+    "if (total > 0 || 3 < 2 && ++sum == total)"
+   ],
+   "answer": 0,
+   "why": "&& önceliği ||'dan yüksektir. (a) şıkkında (3 < 2 && total > 0) = false; ||'un sağında sum++ önce 0 verir, 0 == 0 true olur ve gövde çalışır. (b)'de ++sum 1 == 0 (false); (c) ve (d)'de 3 < 2 false olduğu için && sağ tarafı kısa devre olur ve false döner."
+  },
+  {
+   "id": "midterm-ex-output1",
+   "type": "open",
+   "group": "ornek-sinavlar",
+   "topics": ["loops-and-iteration"],
+   "exam": "vize",
+   "label": "Örnek Vize · What is the Output #1",
+   "number": "Output 1",
+   "lang": "tr",
+   "paper": "exams/archive/midterm-example-solutions.pdf#page=4",
+   "ref": "Örnek Vize · Output 1",
+   "stemHtml": "<p>Aşağıdaki döngünün ürettiği tüm çıktı satırlarını bulun:</p><pre><code>int i = 1, sum = 1;\nwhile (i &lt; 40 &amp;&amp; sum &lt; 20) {\n    if (i % 2 == 0) {\n        sum += i++;\n        System.out.println(i + \" \" + sum);\n    } else {\n        System.out.println(i + \" \" + sum);\n        i += sum++;\n    }\n}</code></pre>",
+   "hints": [
+    "i tek iken önce yazdırılır sonra i += sum++ yapılır (i += sum, ardından sum 1 artar).",
+    "i çift iken önce sum += i++ yapılır (sum += i, ardından i 1 artar), sonra yeni değerler yazdırılır."
+   ],
+   "solutionHtml": "<p>Satır satır izleme sonucu çıktı:</p><pre><code>1 1\n3 4\n3 4\n7 5\n13 18\n13 18\n31 19</code></pre><p>Son adımda <code>i = 31</code> (tek): <code>31 19</code> yazdırılır, ardından <code>i = 31 + 19 = 50</code> ve <code>sum = 20</code> olur; her iki koşul da yanlışlaşıp döngü biter.</p>"
+  },
+  {
+   "id": "2019-final-q10",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["intro-and-elementary"],
+   "exam": "final",
+   "label": "2019 Güz Örnek Final · S10",
+   "number": "Soru 10",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2019-fall-final-example.pdf#page=1",
+   "ref": "2019 Güz Örnek Final · S10",
+   "stem": "What will be the value of the following expression? 16 / 2 * 3 + 4 * 2 + 13 / 5",
+   "options": ["13.8", "29", "34", "34.0", "34.6"],
+   "answer": 2,
+   "why": "Soldan sağa çarpma/bölme: 16 / 2 = 8, 8 * 3 = 24; 4 * 2 = 8; 13 / 5 = 2 (tamsayı bölmesi). Toplam: 24 + 8 + 2 = 34 (int)."
+  },
+  {
+   "id": "2019-final-q11",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["math-char-string"],
+   "exam": "final",
+   "label": "2019 Güz Örnek Final · S11",
+   "number": "Soru 11",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2019-fall-final-example.pdf#page=2",
+   "ref": "2019 Güz Örnek Final · S11",
+   "stem": "If we want to display the first five (5) characters of a String called longString, which of the following will do this?",
+   "options": [
+    "System.out.print(longString.substring(0, 5));",
+    "System.out.print(longString.substring(0, 6));",
+    "System.out.print(longString.substring(1, 5));",
+    "System.out.print(longString.substring(1, 6));",
+    "System.out.print(longString.substring(5));"
+   ],
+   "answer": 0,
+   "why": "substring(beginIndex, endIndex) başlangıcı dahil, bitişi hariç tutar: indeks 0, 1, 2, 3, 4 olmak üzere tam 5 karakteri alır."
+  },
+  {
+   "id": "2019-final-q18",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["methods-and-scope"],
+   "exam": "final",
+   "label": "2019 Güz Örnek Final · S18",
+   "number": "Soru 18",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2019-fall-final-example.pdf#page=2",
+   "ref": "2019 Güz Örnek Final · S18",
+   "stem": "Given public static boolean isOdd(int myVar) { return myVar % 2 != 0; }, which of the following is a valid way to use isOdd in an assignment expression?",
+   "options": [
+    "isOdd(5) == isOdd(6)",
+    "boolean odd = 7.isOdd();",
+    "int remainder = (isOdd(4) ? 1 : 0);",
+    "isOdd(8) = 0;",
+    "isOdd(9) > isOdd(10)"
+   ],
+   "answer": 2,
+   "why": "isOdd(4) boolean döndürür ve üçlü operatör (?:) içinde koşul olarak kullanılıp int değişkene atanabilir. Diğerleri atama değildir, ilkel sayı üzerinde metot çağırır veya boolean karşılaştırması (<, >) yapar."
+  },
+  {
+   "id": "2019-final-q20",
+   "type": "mcq",
+   "group": "ornek-sinavlar",
+   "topics": ["recursion"],
+   "exam": "final",
+   "label": "2019 Güz Örnek Final · S20",
+   "number": "Soru 20",
+   "points": 1,
+   "lang": "en",
+   "paper": "exams/archive/2019-fall-final-example.pdf#page=2",
+   "ref": "2019 Güz Örnek Final · S20",
+   "stem": "All of the following are part of a recursive method definition EXCEPT:",
+   "options": [
+    "Recursive Call",
+    "Convergence",
+    "Base Case",
+    "Decrementing a variable (i.e. \"n - 1\")",
+    "All of the above are part of the recursive definition"
+   ],
+   "answer": 3,
+   "why": "Özyinelemenin 3 temel bileşeni Base Case, Recursive Call ve Convergence'tır. Değişkeni 1 azaltmak (n - 1) yalnızca bir yakınsama tekniğidir; binary search'te aralığı yarılamak veya dizgide substring(1) almak da yakınsama sağlar."
+  },
+  {
+   "id": "al-intro-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["intro-and-elementary"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "Aşağıdaki Java tanımlayıcılarından (identifier) hangisi GEÇERSİZDİR?",
+   "options": ["_ortalama", "$fiyat", "class_average", "2cool4school"],
+   "answer": 3,
+   "why": "Java tanımlayıcıları harf, '_' veya '$' ile başlamalıdır; rakamla başlayan '2cool4school' derleme hatası verir."
+  },
+  {
+   "id": "al-intro-2",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["intro-and-elementary"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "int myVar = 10; sonrasında myVar -= 3; satırı aşağıdakilerden hangisine denktir?",
+   "options": [
+    "myVar = 3 - myVar;",
+    "myVar = myVar - 3;",
+    "myVar = myVar * -3;",
+    "myVar = -3;"
+   ],
+   "answer": 1,
+   "why": "Birleşik atama (augmented assignment) x op= y her zaman x = x op (y) anlamına gelir. 2019 Final T/F sorusunda myVar = 3 - myVar tuzağı özellikle sorulmuştur."
+  },
+  {
+   "id": "al-sel-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["selections-and-logic"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "Java'da if (midtermGrade >= 60); System.out.println(\"Passed\"); kodunda if sonundaki noktalı virgül (;) neye yol açar?",
+   "options": [
+    "Derleme hatası verir",
+    "if gövdesi boş kalır; println koşuldan bağımsız olarak her zaman çalışır",
+    "Sonsuz döngüye girer",
+    "Hiçbir etkisi yoktur"
+   ],
+   "answer": 1,
+   "why": "if (...) sonundaki ';' boş bir deyim (empty statement) oluşturur. Takip eden println satırı if'in dışında kaldığı için midtermGrade 30 olsa bile ekrana \"Passed\" yazdırılır."
+  },
+  {
+   "id": "al-sel-2",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["selections-and-logic"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "int x = 1; iken (x > 1) && (x++ < 10) ifadesi değerlendirildikten sonra x'in değeri kaç olur?",
+   "options": ["0", "1", "2", "Derleme hatası"],
+   "answer": 1,
+   "why": "&& kısa devre (short-circuit) operatörüdür. Sol taraf (1 > 1) false olduğu anda sağ taraf (x++ < 10) hiç çalıştırılmaz; bu yüzden x 1 olarak kalır. Tek & kullanılsaydı x 2 olurdu."
+  },
+  {
+   "id": "al-str-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["math-char-string"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "10 ile 25 dahil ([10, 25]) aralığında rastgele bir tamsayı üretmek için hangi ifade doğrudur?",
+   "options": [
+    "10 + (int)(Math.random() * 15)",
+    "10 + (int)(Math.random() * 16)",
+    "10 + (int)Math.random() * 16",
+    "(int)(Math.random() * 25)"
+   ],
+   "answer": 1,
+   "why": "Math.random() [0.0, 1.0) üretir. 16 ile çarpıp (int) yapınca 0..15 arası 16 farklı tamsayı elde edilir; 10 eklenince [10, 25] olur. (int)Math.random() parantezsiz yazılırsa daima 0 verir!"
+  },
+  {
+   "id": "al-str-2",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["math-char-string"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "System.out.println(\"1\" + 2 + 3); ile System.out.println(1 + 2 + \"3\"); sırasıyla ekrana ne yazdırır?",
+   "options": [
+    "123 ve 123",
+    "6 ve 33",
+    "123 ve 33",
+    "15 ve 33"
+   ],
+   "answer": 2,
+   "why": "+ soldan sağa çalışır: \"1\" + 2 -> \"12\", \"12\" + 3 -> \"123\". İkincisinde önce tamsayı toplamı 1 + 2 = 3 yapılır, ardından 3 + \"3\" -> \"33\" olur."
+  },
+  {
+   "id": "al-loop-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["loops-and-iteration"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "int i = 1; while (i < 60); { System.out.println(i); i++; } kodu çalıştırıldığında ne olur?",
+   "options": [
+    "1'den 59'a kadar sayıları yazdırır",
+    "Hiç çıktı üretmez ve sonsuz döngüde takılır",
+    "Derleme hatası verir",
+    "Yalnızca 1 yazdırıp biter"
+   ],
+   "answer": 1,
+   "why": "while (i < 60) sonundaki ';' boş bir döngü gövdesi tanımlar. i hiçbir zaman artmadığından 1 < 60 sonsuza kadar true kalır ve süslü parantez bloğuna hiç geçilmez."
+  },
+  {
+   "id": "al-meth-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["methods-and-scope"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "Java'da bir metodun imzası (method signature) hangi bileşenlerden oluşur?",
+   "options": [
+    "Dönüş tipi ve metot adı",
+    "Metot adı ve parametre listesi",
+    "Erişim belirleyici, dönüş tipi ve metot adı",
+    "Yalnızca metot adı"
+   ],
+   "answer": 1,
+   "why": "Metot imzası yalnızca metot adı + parametre listesidir. Dönüş tipi imzaya dahil değildir; yalnızca dönüş tipi farklı olan iki aynı adlı metot overloading oluşturmaz ve derleme hatası verir."
+  },
+  {
+   "id": "al-meth-2",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["methods-and-scope"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "public static double avg(double a, double b) metodunun gövdesinde return yerine System.out.println((a + b) / 2); yazılırsa ne olur?",
+   "options": [
+    "Ortalamayı ekrana basar ve 0.0 döndürür",
+    "Derleme hatası verir: missing return statement",
+    "Çalışma zamanı hatası verir",
+    "Otomatik olarak void metoda dönüşür"
+   ],
+   "answer": 1,
+   "why": "void olmayan her metot tüm yürütme yollarında bir return deyimiyle uygun tipte değer döndürmek zorundadır; ekrana yazdırmak (print) değer döndürmek (return) değildir."
+  },
+  {
+   "id": "al-arr1-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["arrays-1d"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "int[] a = {1, 2, 3}; int[] b = a; b[0] = 99; çalıştırıldıktan sonra a[0] kaç olur?",
+   "options": ["1", "99", "0", "ArrayIndexOutOfBoundsException"],
+   "answer": 1,
+   "why": "b = a diziyi kopyalamaz, yalnızca aynı bellek adresinin referansını kopyalar. b[0] = 99 değişikliği aynı diziyi gösterdiği için a[0] da 99 olur."
+  },
+  {
+   "id": "al-arr1-2",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["arrays-1d"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "Sıralı 1024 elemanlı bir dizide ikili arama (binary search) en kötü durumda yaklaşık kaç karşılaştırma yapar?",
+   "options": ["10–11", "512", "1024", "1"],
+   "answer": 0,
+   "why": "Binary search her adımda arama aralığını yarıya böler: log2(1024) = 10 olduğundan en kötü durumda yaklaşık 10–11 karşılaştırmada sonucu bulur."
+  },
+  {
+   "id": "al-arr2-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["arrays-2d"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "int[][] m = { {1, 2, 3}, {4, 5}, {6, 7, 8, 9} }; ragged dizisinde m.length ve m[1].length değerleri sırasıyla kaçtır?",
+   "options": ["3 ve 3", "3 ve 2", "9 ve 2", "4 ve 2"],
+   "answer": 1,
+   "why": "m.length satır sayısını (3), m[1].length ise indeks 1'deki {4, 5} satırının uzunluğunu (2) verir."
+  },
+  {
+   "id": "al-io-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["file-io-and-exceptions"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "PrintWriter ile dosyaya yazarken output.close() çağrılmazsa (ve try-with-resources kullanılmazsa) en sık karşılaşılan sonuç nedir?",
+   "options": [
+    "Derleme hatası oluşur",
+    "Veriler bellekteki tamponda (buffer) kalabilir ve dosya boş veya eksik kaydedilebilir",
+    "Dosya salt-okunur hale gelir",
+    "Java programı otomatik olarak RuntimeException fırlatır"
+   ],
+   "answer": 1,
+   "why": "PrintWriter çıktıyı tamponlar (buffering). close() çağrılmadığında arabellek diske boşaltılmayabilir ve çıktı dosyası boş görünebilir."
+  },
+  {
+   "id": "al-rec-1",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": ["recursion"],
+   "exam": "practice",
+   "lang": "tr",
+   "ref": "Alıştırma · CSE 101T slaytları",
+   "stem": "Bir özyinelemeli metotta base case (durma koşulu) unutulursa ya da çağrılar base case'e yakınsamazsa çalışma zamanında hangi hata oluşur?",
+   "options": [
+    "NullPointerException",
+    "ArrayIndexOutOfBoundsException",
+    "StackOverflowError",
+    "InputMismatchException"
+   ],
+   "answer": 2,
+   "why": "Her özyinelemeli çağrı call stack'te yeni bir çerçeve (frame) açar. Sonlanma olmadığında çağrı yığını dolar ve JVM StackOverflowError fırlatır."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 1–2 · Ch 1–2 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pdf/CSE101_Chapter_01_Introduction.pdf" target="_blank" rel="noopener noreferrer">Ch 1 Slayt (PDF) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pdf/CSE101_Chapter_02_ElemProg.pdf" target="_blank" rel="noopener noreferrer">Ch 2 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Giriş, Değişkenler, Operatörler ve Hata Türleri</h1>
+  <p class="lead">Algoritma ve Java derleme süreci, üç temel hata türü, geçerli tanımlayıcı kuralları, tamsayı bölmesi tuzağı, kalan (<code>%</code>) operatörü ve sınav ifadelerinde işlem önceliği.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="algorithm-and-errors" data-min="4">
+  <h2>Algoritma, Java derleme akışı ve üç hata türü</h2>
+  <p>Bir <strong>algoritma (algorithm)</strong>, bir görevi yerine getiren sonlu ve sıralı komutlar dizisidir (slayttaki ayran tarifi gibi: değerler/değişkenler, adımlar, seçim ve tekrar). Java kaynak kodun (<code>.java</code>) önce <code>javac</code> derleyicisiyle <strong>bytecode</strong> (<code>.class</code>) dosyasına çevrilir; ardından <strong>JVM</strong> bu bytecode'u çalıştırır.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Üç hata türü</span>
+    <ul>
+      <li><strong>Compile-time / Syntax Error (Derleme hatası):</strong> Sözdizimi veya tip kuralı bozuktur (eksik <code>;</code>, kapanmamış <code>}</code>, geçersiz değişken adı, <code>double</code>'ı <code>int</code>'e doğrudan atama). Program <em>hiç çalışmaz</em>.</li>
+      <li><strong>Run-time Error (Çalışma zamanı hatası):</strong> Kod derlenir ve çalışmaya başlar ama beklenmedik bir durumla çöker (sıfıra bölme <code>ArithmeticException</code>, yanlış giriş tipi <code>InputMismatchException</code>).</li>
+      <li><strong>Logical Error (Mantıksal hata):</strong> Kod hatasız derlenir ve çökmeden biter, ancak <em>yanlış sonuç</em> üretir (örneğin <code>9 / 5</code> yerine <code>9.0 / 5</code> yazmayı unutmak veya <code>while</code> sonuna <code>;</code> koymak).</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2023-quiz1-q2"></div>
+</section>
+
+<section class="lsec" id="identifiers-and-types" data-min="4">
+  <h2>Tanımlayıcılar (Identifiers), değişkenler ve <code>Scanner</code></h2>
+  <p>Java'da değişken, metot ve sınıf adlarına <strong>identifier (tanımlayıcı)</strong> denir. Bir tanımlayıcı yalnızca harf, rakam, alt çizgi (<code>_</code>) ve dolar işareti (<code>$</code>) içerebilir; <strong>rakamla başlayamaz</strong>, boşluk veya <code>&amp;</code>, <code>-</code> gibi özel karakter içeremez ve <code>class</code>, <code>int</code>, <code>true</code> gibi ayrılmış anahtar sözcük olamaz.</p>
+  <div class="box box--example"><span class="box__label">Örnek · Quiz 1 ve Örnek Vize Kontrol Listesi</span>
+    <ul>
+      <li><strong>Geçerli:</strong> <code>myGrade</code>, <code>class_average</code>, <code>STUDENT_ID_NUMBER</code>, <code>aVariable</code>, <code>does_something</code>, <code>$total</code></li>
+      <li><strong>Geçersiz:</strong> <code>2cool4school</code> (rakamla başlıyor), <code>1way2B</code> (rakamla başlıyor), <code>Me&amp;You</code> ve <code>student&amp;class</code> (özel karakter <code>&amp;</code>)</li>
+    </ul>
+  </div>
+  <p>Kullanıcıdan konsol girdisi almak için <code>java.util.Scanner</code> kullanılır: <code>Scanner input = new Scanner(System.in);</code> ardından tam sayı için <code>input.nextInt()</code>, ondalıklı sayı için <code>input.nextDouble()</code> çağrılır. Sabit değerler <code>final double PI = 3.14159;</code> ile tanımlanır.</p>
+  <div class="quiz" id="cse101-ch1-2-q1">
+    <p class="quiz__q">Aşağıdaki satırlardan hangisi <strong>derleme hatası (compile-time error)</strong> üretir?</p>
+    <button class="quiz__opt"><code>double radius = 5;</code><span class="why">int değer double değişkene otomatik genişletilir (widening conversion); geçerlidir.</span></button>
+    <button class="quiz__opt" data-correct><code>int 1stScore = 90;</code><span class="why">Tanımlayıcılar rakamla başlayamaz; derleyici sözdizimi hatası verir.</span></button>
+    <button class="quiz__opt"><code>int x = 10 / 0;</code><span class="why">0'a bölme sözdizimi olarak geçerlidir; derlenir ama çalışma zamanında (run-time) ArithmeticException fırlatır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="int-division-and-precedence" data-min="5">
+  <h2>Tamsayı bölmesi (<code>/</code>), kalan (<code>%</code>) ve işlem önceliği</h2>
+  <p>CSE 101T sınavlarının 1. sorusu neredeyse her yıl tek bir aritmetik ifadedir. En büyük tuzak şudur: <strong>iki operand da tamsayı (<code>int</code>) ise <code>/</code> kesir kısmını atar (truncate)!</strong></p>
+  <div class="box box--intuition"><span class="box__label">Sezgi · 6 / 5 ve 4 / 8 Neden 1 ve 0 Olur?</span>
+    <p>Matematikte $\frac{6}{5} = 1.2$ ve $\frac{4}{8} = 0.5$ iken Java'da iki taraf da <code>int</code> olduğundan <code>6 / 5 == 1</code> ve <code>4 / 8 == 0</code> olur. Ondalıklı bölme için en az bir tarafın <code>double</code> olması gerekir: <code>25.0 / 4 == 6.25</code>. Ayrıca <code>Math.pow(a, b)</code> <strong>her zaman <code>double</code></strong> döndürür (örneğin <code>Math.pow(2, 0) == 1.0</code>).</p>
+  </div>
+  <p>Öncelik sırası: (1) Parantezler <code>()</code>, (2) <code>*</code>, <code>/</code>, <code>%</code> (eşit öncelikli, <strong>soldan sağa</strong>), (3) <code>+</code>, <code>-</code> (soldan sağa). Örneğin <code>16 / 2 * 3</code> önce <code>16 / 2 = 8</code>, sonra <code>8 * 3 = 24</code> olarak değerlendirilir.</p>
+  <div id="expr-stepper"></div>
+  <div data-exam-ref="2024-final-q1"></div>
+</section>
+
+<section class="lsec" id="augmented-and-casting" data-min="5">
+  <h2>Birleşik atama (<code>+=</code>, <code>-=</code>, <code>%=</code>) ve tip dönüşümü</h2>
+  <p>Birleşik atama operatörü <code>x op= expr</code> her zaman <code>x = (tip)(x op (expr))</code> biçimindedir. Sınavlarda iki klasik tuzak çıkar:</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · Sıra Önemlidir!</span>
+    <ul>
+      <li><code>myVar -= 3;</code> ifadesi <code>myVar = myVar - 3;</code> demektir — <strong>asla</strong> <code>myVar = 3 - myVar;</code> değildir!</li>
+      <li><code>myVar &gt; 2</code> tamsayısı için <code>myVar -= myVar</code>, <code>myVar %= myVar</code> ve <code>myVar = myVar % 1</code> ifadelerinin üçü de <code>myVar</code>'ı <strong><code>0</code></strong> yapar (oysa <code>myVar /= myVar</code> sonucu <code>1</code> yapar).</li>
+      <li>Ondalıklı bir değeri <code>int</code>'e indirmek için açık tip dönüşümü (<em>explicit casting</em>) gerekir: <code>(int) 3.9</code> → <code>3</code> (yuvarlama değil, kesme!).</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse101-ch1-2-q2">
+    <p class="quiz__q"><code>int seconds = 242;</code> (4 dakika 2 saniye) değerini yukarı yuvarlayarak kaç tam dakika ücretlendirileceğini (<code>5</code>) hesaplayan parça hangisidir? (Örnek Vize S2)</p>
+    <button class="quiz__opt"><code>minutes = seconds / 60;</code><span class="why">242 / 60 = 4 verir; artan 2 saniye için +1 eklemez.</span></button>
+    <button class="quiz__opt" data-correct><code>minutes = seconds / 60; if (seconds % 60 != 0) minutes++;</code><span class="why">Tam bölünüyorsa (örn. 240 sn) 4 kalır; kalan varsa (242 % 60 == 2) 1 artırıp 5 üretir.</span></button>
+    <button class="quiz__opt"><code>minutes = seconds / 60 + 1;</code><span class="why">240 saniye (tam 4 dakika) olduğunda hatalı biçimde 5 üretir.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const steps = [];
+  let expr = "Math.pow(2, 3 % 1) * (6 / 5 + 5 * 5 - 4 / 8 * 2)";
+  function reduce(focus, value, note, double = false) {
+    const val = double ? value.toFixed(1) : String(value);
+    const result = expr.replace(focus, val);
+    steps.push({ expr, focus, val, result, note });
+    expr = result;
+    return value;
+  }
+  const exponent = reduce("3 % 1", 3 % 1, "Bir ile bölümden kalan sıfırdır.");
+  const power = reduce("Math.pow(2, 0)", Math.pow(2, exponent), "Sıfırıncı kuvvet 1 olur. Math.pow double döndürür.", true);
+  const a = reduce("6 / 5", Math.trunc(6 / 5), "Java iki int değeri bölerken kesir kısmını atar.");
+  const b = reduce("5 * 5", 5 * 5, "Çarpma toplamadan önce yapılır.");
+  const sum = reduce("1 + 25", a + b, "Çıkarma işleminin sol tarafı hazır.");
+  const c = reduce("4 / 8", Math.trunc(4 / 8), "Soldan sağa ilerle. Bölümün tam kısmı sıfırdır.");
+  const d = reduce("0 * 2", c * 2, "İkiyle çarpmak kesir kısmını geri getirmez.");
+  const diff = reduce("(26 - 0)", sum - d, "Parantez içindeki sonuç int türündedir.");
+  reduce(expr, power * diff, "Çarpanlardan biri double olduğu için sonuç da double olur.", true);
+  const el = document.getElementById("expr-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "İfade Değerlendirme İzleyici · 2024 Final S1",
+      frames: steps.map((s, idx) => ({
+        ...s,
+        caption: `<strong>Adım ${idx + 1}:</strong> ${s.note}`
+      })),
+      render(f, idx, stage) {
+        stage.innerHTML =
+          `<div style="padding:12px 14px;border:1px solid var(--border-strong);border-radius:10px;background:var(--paper);font-family:var(--mono,monospace);font-size:.95rem;color:var(--fg)">
+            <div style="color:var(--fg-subtle);font-size:.82rem;margin-bottom:4px">Mevcut ifade:</div>
+            <div style="margin-bottom:10px">${f.expr}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <span style="padding:4px 10px;border-radius:6px;background:var(--accent-bg,var(--ok-bg));border:1px solid var(--ok);color:var(--fg)">İşlem: <strong>${f.focus}</strong> → <strong>${f.val}</strong></span>
+            </div>
+            <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border-strong)">Sonrası: <strong style="color:var(--ok)">${f.result}</strong></div>
+          </div>`;
+      }
+    });
+  }
+})();
+</script>

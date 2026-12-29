@@ -1,0 +1,122 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 10 · Ch 7 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pptx/CSE101_Chapter_07_Arrays.pptx" target="_blank" rel="noopener noreferrer">Ch 7 Slayt (PPTX) ↗</a></span>
+  </div>
+  <h1>Tek Boyutlu Diziler, Referans Semantiği ve Arama/Sıralama</h1>
+  <p class="lead">Sabit boyutlu diziler, <code>.length</code> alanı, varsayılan değerler, kopyalama ve metoda dizi aktarma semantiği, komut satırı argümanları, binary search ve selection sort.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="array-basics" data-min="5">
+  <h2>Dizi oluşturma, <code>.length</code> ve varsayılan değerler</h2>
+  <p><strong>Array (Dizi)</strong>, aynı tipte sabit sayıda öğeyi bellekte ardışık tutan veri yapısıdır. İndeksler daima <code>0</code>'dan <code>arr.length - 1</code>'e gider; sınır dışına erişmek <code>ArrayIndexOutOfBoundsException</code> fırlatır.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Dizi Oluşturma ve Varsayılan Değerler</span>
+    <ul>
+      <li><strong>Oluşturma:</strong> <code>double[] scores = new double[5];</code> veya tek satırda kısayol başlatıcı: <code>int[] nums = {10, 20, 30};</code> (kısayol iki satıra bölünemez!).</li>
+      <li><strong>Anonim dizi:</strong> Değişkene atamadan doğrudan döndürmek için: <code>return new int[] { a / b, a % b };</code> (2024 Final S8!).</li>
+      <li><strong>Boyut alanı:</strong> Dizide <code>arr.length</code> (<strong>parantezsiz</strong> alan), <code>String</code>'de <code>s.length()</code> (parantezli metot).</li>
+      <li><strong>Varsayılan değerler:</strong> Sayısal tipler <code>0</code> / <code>0.0</code>, <code>char</code> → <code>'\u0000'</code>, <code>boolean</code> → <code>false</code>, nesne/<code>String</code> → <code>null</code>.</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2024-final-q8"></div>
+  <div class="box box--intuition"><span class="box__label">İndeks bir uzaklıktır</span>
+    <p>İlk elemana ulaşmak için sıfır adım atarsın. Beşinci elemanın indeksi bu yüzden 4 olur.</p>
+  </div>
+</section>
+
+<section class="lsec" id="reference-semantics" data-min="5">
+  <h2>Referans semantiği: Kopyalama tuzağı, metotlar ve <code>String[] args</code></h2>
+  <p>Bir dizi değişkeni dizinin elemanlarını değil, dizinin bellekteki <strong>referansını (adresini)</strong> tutar. Bu yüzden iki kritik sonuç ortaya çıkar:</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · <code>b = a</code> Kopyalamaz, Paylaşır!</span>
+    <ul>
+      <li><code>int[] b = a;</code> yeni bir dizi oluşturmaz; <code>a</code> ve <code>b</code> bellekteki <em>aynı</em> diziyi gösterir. Gerçek kopya için <code>for</code> döngüsü veya <code>System.arraycopy(a, 0, b, 0, a.length)</code> gerekir.</li>
+      <li>Bir diziyi metoda gönderdiğinde referansın kopyası gider; metot içinde <code>arr[0] = 99;</code> yaparsan <strong>çağırandaki dizi de değişir</strong> (2024 Final S15).</li>
+    </ul>
+  </div>
+  <p><strong>Command-Line Arguments (<code>String[] args</code>):</strong> Program <code>java Butunleme2024 45 13 10</code> şeklinde çalıştırıldığında Java her boşlukla ayrılan girdiyi <code>args</code> dizisine <code>String</code> olarak koyar (<code>args.length == 3</code>). Sayıya çevirmek için <code>Integer.parseInt(args[i])</code> kullanılır; hiç değer verilmezse <code>args.length == 0</code> olur (2024 Bütünleme Kaprekar sorusu).</p>
+  <div data-exam-ref="2024-but-q31"></div>
+  <div class="quiz" id="cse101-ch7-q1">
+    <p class="quiz__q">Aşağıdaki kod çalıştıktan sonra <code>nums[1]</code> kaç olur?<br><code>int[] nums = {4, 8, 12}; change(nums);</code> (burada <code>change(int[] a)</code> içinde <code>a[1] = 99; a = new int[]{0, 0, 0};</code> yapılıyor)</p>
+    <button class="quiz__opt"><code>8</code><span class="why">a[1] = 99 satırı a yeniden atanmadan önce çağırandaki aynı diziyi değiştirir.</span></button>
+    <button class="quiz__opt" data-correct><code>99</code><span class="why">a[1] = 99 ortak diziyi değiştirir; sonrasındaki a = new int[]{...} yalnızca yerel parametre referansını yeni bir diziye yönlendirir, nums'ı etkilemez!</span></button>
+    <button class="quiz__opt"><code>0</code><span class="why">Yerel parametre a'ya yeni dizi atamak çağırandaki nums referansını değiştirmez (Java pass-by-value'dur).</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="search-and-sort-stepper" data-min="6">
+  <h2>Arama (Linear vs. Binary) ve Selection Sort İzleyici</h2>
+  <p><strong>Linear Search</strong> her dizide çalışır ama en kötü durumda $n$ karşılaştırma yapar. <strong>Binary Search</strong> yalnızca <strong>sıralı</strong> dizilerde çalışır: ortanca elemanla (<code>mid = (low + high) / 2</code>) karşılaştırıp her adımda arama alanını yarıya indirir ($\approx \log_2 n$ adım).</p>
+  <p><strong>Selection Sort</strong> ise her $i$ adımında kalan $[i \dots n-1]$ aralığındaki en küçük elemanı bulur ve <code>list[i]</code> ile yer değiştirir. Aşağıdaki adımlayıcı Liang Ch 7 örneğini (<code>[2, 9, 5, 4, 8, 1, 6]</code>) gerçek algoritmayla canlı çalıştırır:</p>
+  <div id="sort-stepper"></div>
+  <div class="box box--example"><span class="box__label">İkili arama</span>
+    <p><code>[2, 5, 8, 11, 14]</code> içinde 11’i ara. Ortadaki 8 küçük kalır. Geriye 11 ve 14 kalır. Alt orta indeksi seçersen ikinci karşılaştırmada 11’i bulursun.</p>
+  </div>
+</section>
+
+<section class="lsec" id="arrays-1d-quiz" data-min="4">
+  <h2>Kontrol sorusu</h2>
+  <div class="quiz" id="cse101-ch7-q2">
+    <p class="quiz__q"><code>int[] list = new int[5];</code> oluşturulduktan hemen sonra <code>list[4]</code> ve <code>list[5]</code> ifadelerinin sonucu nedir?</p>
+    <button class="quiz__opt" data-correct><code>list[4]</code> değeri <code>0</code>'dır; <code>list[5]</code> çalışma zamanında <code>ArrayIndexOutOfBoundsException</code> fırlatır<span class="why">5 elemanlı dizinin geçerli indeksleri 0, 1, 2, 3, 4'tür ve sayısal dizilerin varsayılan değeri 0'dır.</span></button>
+    <button class="quiz__opt">İkisi de <code>0</code> döndürür<span class="why">İndeks 5 dizinin dışındadır (length - 1 = 4).</span></button>
+    <button class="quiz__opt"><code>list[5]</code> derleme hatası verir<span class="why">Dizi sınır kontrolü derleme zamanında değil çalışma zamanında (run-time) yapılır.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const initial = [2, 9, 5, 4, 8, 1, 6];
+  const a = initial.slice();
+  const frames = [];
+  frames.push({
+    arr: a.slice(), marks: {}, ptrs: {},
+    caption: "<strong>Başlangıç:</strong> Sırasız dizi <code>[2, 9, 5, 4, 8, 1, 6]</code>. Her adımda kalan bölgedeki en küçük eleman seçilip başa alınacak."
+  });
+  for (let i = 0; i < a.length - 1; i++) {
+    let minIdx = i;
+    for (let j = i + 1; j < a.length; j++) {
+      if (a[j] < a[minIdx]) minIdx = j;
+    }
+    const marksBefore = {};
+    for (let k = 0; k < i; k++) marksBefore[k] = "ok";
+    marksBefore[i] = "hi";
+    marksBefore[minIdx] = "bad";
+    frames.push({
+      arr: a.slice(),
+      marks: marksBefore,
+      ptrs: { i, min: minIdx },
+      caption: `<strong>Tur ${i + 1} (Seçim):</strong> <code>[${i}..${a.length - 1}]</code> aralığında en küçük değer <code>a[${minIdx}] = ${a[minIdx]}</code>. ${minIdx === i ? "Zaten doğru yerde, takasa gerek yok." : `<code>a[${i}] = ${a[i]}</code> ile takas edilecek.`}`
+    });
+    if (minIdx !== i) {
+      const tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;
+    }
+    const marksAfter = {};
+    for (let k = 0; k <= i; k++) marksAfter[k] = "ok";
+    frames.push({
+      arr: a.slice(),
+      marks: marksAfter,
+      ptrs: { i },
+      caption: `<strong>Tur ${i + 1} (Sonuç):</strong> İlk <strong>${i + 1}</strong> eleman artık kesin sıralı: <code>[${a.slice(0, i + 1).join(", ")}]</code>.`
+    });
+  }
+  const allOk = {};
+  for (let k = 0; k < a.length; k++) allOk[k] = "ok";
+  frames.push({
+    arr: a.slice(), marks: allOk, ptrs: {},
+    caption: `<strong>Tamamlandı:</strong> Dizi artan sıraya dizildi: <code>[${a.join(", ")}]</code> ✓.`
+  });
+  const el = document.getElementById("sort-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Selection Sort İzleyici · Liang Chapter 7",
+      frames,
+      render(f, idx, stage) {
+        stage.innerHTML = Lab.arrayView(f.arr, { marks: f.marks, pointers: f.ptrs });
+      }
+    });
+  }
+})();
+</script>

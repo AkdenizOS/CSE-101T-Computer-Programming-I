@@ -1,0 +1,274 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "CSE 101T",
+ "slug": "cse-101t",
+ "repo": "CSE-101T-Computer-Programming-I",
+ "title": "Computer Programming I",
+ "program": "cse",
+ "year": 1,
+ "lead": "Java ile temel programlama: değişkenler, seçimler, String, döngüler, metotlar, tek/çok boyutlu diziler, dosya G/Ç, özyineleme ve 2019–2024 çıkmış sınav soruları.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=intro-and-elementary"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "id": "temeller-ve-akis",
+   "title": "Temeller, Seçimler ve String İşlemleri",
+   "note": "Chapter 1–4 · Algoritma, veri tipleri, operatörler, if/switch, mantıksal operatörler, Math, char ve String",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "intro-and-elementary",
+     "file": "lessons/intro-and-elementary.html",
+     "title": "Giriş, Değişkenler, Operatörler ve Hata Türleri",
+     "lecture": "Ch 1–2",
+     "min": 18,
+     "desc": "Algoritmalar, derleme/çalışma/mantık hataları, identifier kuralları, tamsayı bölmesi, kalan (%) ve ifade önceliği."
+    },
+    {
+     "kind": "lesson",
+     "slug": "selections-and-logic",
+     "file": "lessons/selections-and-logic.html",
+     "title": "Seçim Yapıları (if/else, switch) ve Mantıksal Operatörler",
+     "lecture": "Ch 3",
+     "min": 18,
+     "desc": "boolean ifadeler, == vs = tuzağı, dangling else, doğruluk tabloları, short-circuit (&&, ||) ve artık yıl."
+    },
+    {
+     "kind": "lesson",
+     "slug": "math-char-string",
+     "file": "lessons/math-char-string.html",
+     "title": "Math Sınıfı, char ve String İşlemleri",
+     "lecture": "Ch 4",
+     "min": 18,
+     "desc": "Math.pow/random/floor/ceil, Unicode/ASCII, charAt, substring, indexOf, replace, immutability ve birleştirme tuzakları."
+    }
+   ]
+  },
+  {
+   "id": "donguler-ve-metotlar",
+   "title": "Döngüler ve Metotlar",
+   "note": "Chapter 5–6 · while, do-while, for, trace table, metot imzası, call stack, pass-by-value ve overloading",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "loops-and-iteration",
+     "file": "lessons/loops-and-iteration.html",
+     "title": "Döngüler (while, do-while, for) ve Çıktı İzleme",
+     "lecture": "Ch 5",
+     "min": 20,
+     "desc": "Döngü yürütme sayısı, çıkış sonrası sayaç değeri, sentinel değer, noktalı virgül tuzağı ve iç içe döngü izleme."
+    },
+    {
+     "kind": "lesson",
+     "slug": "methods-and-scope",
+     "file": "lessons/methods-and-scope.html",
+     "title": "Metotlar, Call Stack, Pass-by-Value ve Overloading",
+     "lecture": "Ch 6",
+     "min": 18,
+     "desc": "Formal vs actual parametreler, print vs return farkı, çağrı yığını, değerle aktarım, overloading ve kapsam."
+    }
+   ]
+  },
+  {
+   "id": "vize-tekrari",
+   "title": "Vize ve Quiz Tekrarı",
+   "note": "Örnek Vize, Quiz 1 çözümleri ve karışık konu alıştırmaları",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "Örnek Vize, Final ve Quiz 1 Soruları",
+     "hash": "ornek-sinavlar",
+     "count": 9
+    },
+    {
+     "kind": "questions",
+     "title": "Konu Alıştırmaları (CSE 101T Slaytları)",
+     "hash": "alistirma",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "id": "diziler-ve-matrisler",
+   "title": "Tek ve Çok Boyutlu Diziler",
+   "note": "Chapter 7–8 · 1B diziler, referans semantiği, arama/sıralama, 2B matrisler ve ragged arrays",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "arrays-1d",
+     "file": "lessons/arrays-1d.html",
+     "title": "Tek Boyutlu Diziler, Referans Semantiği ve Arama/Sıralama",
+     "lecture": "Ch 7",
+     "min": 20,
+     "desc": "Dizi oluşturma, .length, varsayılan değerler, metoda dizi geçirme/döndürme, komut satırı argümanları, binary search ve selection sort."
+    },
+    {
+     "kind": "lesson",
+     "slug": "arrays-2d",
+     "file": "lessons/arrays-2d.html",
+     "title": "Çok Boyutlu Diziler (2D Matrisler) ve Ragged Arrays",
+     "lecture": "Ch 8",
+     "min": 18,
+     "desc": "matrix.length vs matrix[r].length, satır/sütun taraması, ragged diziler ve Kaprekar parts(n) 2B dizi kurulumu."
+    }
+   ]
+  },
+  {
+   "id": "dosya-ve-ozyineleme",
+   "title": "İstisnalar, Dosya G/Ç ve Özyineleme",
+   "note": "Chapter 12 & 18 · try-catch-finally, File, Scanner, PrintWriter, Find & Fix Errors ve Recursion",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "file-io-and-exceptions",
+     "file": "lessons/file-io-and-exceptions.html",
+     "title": "İstisna Yönetimi (try-catch) ve Dosya G/Ç (File, Scanner, PrintWriter)",
+     "lecture": "Ch 12",
+     "min": 19,
+     "desc": "try-catch-finally, throws Exception, File soyutlaması, PrintWriter.close(), Scanner ile okuma ve sınav hata ayıklama kalıpları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "recursion",
+     "file": "lessons/recursion.html",
+     "title": "Özyineleme (Recursion), Base Case ve Yığın İzleme",
+     "lecture": "Ch 18",
+     "min": 20,
+     "desc": "Base case, recursive call ve convergence, factorial ve Fibonacci yığın açılımı, repeatChar ve iterasyon karşılaştırması."
+    }
+   ]
+  },
+  {
+   "id": "final-sorulari",
+   "title": "2024 Final, Bütünleme ve Tüm Sınav Arşivi",
+   "note": "Doğrulanmış 2024 Güz Finali, 2024 Güz Bütünleme ve ham sınav PDF arşivi",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "2024 Güz Finali (Çıkmış Sorular)",
+     "hash": "2024-final",
+     "count": 12
+    },
+    {
+     "kind": "questions",
+     "title": "2024 Güz Bütünleme (Çıkmış Sorular)",
+     "hash": "2024-butunleme",
+     "count": 7
+    },
+    {
+     "kind": "questions",
+     "title": "Tüm Soru Bankası & Sınav Arşivi"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "group": "Ders Bilgisi ve Syllabus",
+   "title": "CSE 101T Fall 2023 Syllabus (PDF)",
+   "file": "resources/syllabus-2023-fall.pdf"
+  },
+  {
+   "group": "Ders Bilgisi ve Syllabus",
+   "title": "Lecture 00 — Course Information (PDF)",
+   "file": "resources/slides/pdf/CSE101_Lecture_00_CourseInformation.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapter 01 — Introduction",
+   "file": "resources/slides/pdf/CSE101_Chapter_01_Introduction.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapter 02 — Elementary Programming",
+   "file": "resources/slides/pdf/CSE101_Chapter_02_ElemProg.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapter 03 — Selections",
+   "file": "resources/slides/pdf/CSE101_Chapter_03_Selections.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapter 04 — Math, Characters and Strings",
+   "file": "resources/slides/pdf/CSE101_Chapter_04_MathCharacterString.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapter 05 — Repetition (Loops)",
+   "file": "resources/slides/pdf/CSE101_Chapter_05_Repetition.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapter 06 — Methods",
+   "file": "resources/slides/pdf/CSE101_Chapter_06_Methods.pdf"
+  },
+  {
+   "group": "Ders Slaytları (PDF)",
+   "title": "Chapters 0–6 Birleşik Slaytlar (Binder)",
+   "file": "resources/slides/pdf/0-6 binder.pdf"
+  },
+  {
+   "group": "Final Slaytları ve Sınav Tekrarları (PPTX)",
+   "title": "Chapter 07 — Single-Dimensional Arrays",
+   "file": "resources/slides/pptx/CSE101_Chapter_07_Arrays.pptx"
+  },
+  {
+   "group": "Final Slaytları ve Sınav Tekrarları (PPTX)",
+   "title": "Chapter 08 — Multidimensional Arrays",
+   "file": "resources/slides/pptx/CSE101_Chapter_08_MultidimensionalArrays.pptx"
+  },
+  {
+   "group": "Final Slaytları ve Sınav Tekrarları (PPTX)",
+   "title": "Chapter 12 — Exception Handling & File I/O",
+   "file": "resources/slides/pptx/CSE101_Chapter_12_FileIO.pptx"
+  },
+  {
+   "group": "Final Slaytları ve Sınav Tekrarları (PPTX)",
+   "title": "Chapter 18 — Recursion",
+   "file": "resources/slides/pptx/CSE101_Chapter_18_Recursion.pptx"
+  },
+  {
+   "group": "Final Slaytları ve Sınav Tekrarları (PPTX)",
+   "title": "Midterm Review (Fall 2023)",
+   "file": "resources/slides/pptx/CSE101_Fall2023_Lecture_MT_Review.pptx"
+  },
+  {
+   "group": "Final Slaytları ve Sınav Tekrarları (PPTX)",
+   "title": "Final Review (Fall 2023)",
+   "file": "resources/slides/pptx/CSE101_Fall2023_Lecture_Final_Review.pptx"
+  }
+ ],
+ "assignments": [
+  {
+   "title": "Assignment 1a — My Life Goals (PDF)",
+   "file": "assignments/assignment-01a/CSE101T_Assignment_01a.pdf"
+  },
+  {
+   "title": "Assignment 1b — Course Grade Calculator (PDF)",
+   "file": "assignments/assignment-01b/CSE101T_Assignment_01b.pdf"
+  },
+  {
+   "title": "Assignment 2 — Course Grade UI with Loops (PDF)",
+   "file": "assignments/assignment-02/CSE101T_Assignment_02.pdf"
+  },
+  {
+   "title": "Assignment 3 — Course Grade with Methods & Arrays (PDF)",
+   "file": "assignments/assignment-03/CSE101_Assignment_03.pdf"
+  },
+  {
+   "title": "Assignment 4 — Course Grade with File I/O & Error Log (PDF)",
+   "file": "assignments/assignment-04/CSE101_Assignment_04.pdf"
+  }
+ ]
+}

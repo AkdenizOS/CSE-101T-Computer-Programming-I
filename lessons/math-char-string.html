@@ -1,0 +1,106 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 4 · Ch 4 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pdf/CSE101_Chapter_04_MathCharacterString.pdf" target="_blank" rel="noopener noreferrer">Ch 4 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1><code>Math</code> Sınıfı, <code>char</code> ve <code>String</code> İşlemleri</h1>
+  <p class="lead"><code>Math</code> yuvarlama ve rastgele sayı üretimi, Unicode/ASCII karakter aritmetiği, <code>String</code> indeksleme, dönüş tipleri ve birleştirme tuzakları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="math-class" data-min="4">
+  <h2><code>Math</code> sınıfı ve <code>Math.random()</code> ile aralık üretme</h2>
+  <p><code>java.lang.Math</code> sınıfı otomatik içe aktarılır; tüm metotları <code>static</code>'tir (nesne oluşturmadan çağrılır).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Metot</th><th>Dönüş Tipi</th><th>Örnek &amp; Sonuç</th></tr></thead>
+    <tbody>
+      <tr><td><code>Math.pow(a, b)</code> / <code>sqrt(x)</code></td><td><code>double</code></td><td><code>Math.pow(2, 3)</code> → <code>8.0</code>, <code>Math.sqrt(9)</code> → <code>3.0</code></td></tr>
+      <tr><td><code>Math.ceil(x)</code> / <code>floor(x)</code></td><td><code>double</code></td><td><code>ceil(2.1)</code> → <code>3.0</code>, <code>floor(2.9)</code> → <code>2.0</code>, <code>floor(-2.1)</code> → <code>-3.0</code></td></tr>
+      <tr><td><code>Math.rint(x)</code></td><td><code>double</code></td><td>En yakın tam sayı (tam ortada <strong>çift</strong> olana: <code>rint(2.5)</code> → <code>2.0</code>, <code>rint(3.5)</code> → <code>4.0</code>)</td></tr>
+      <tr><td><code>Math.round(x)</code></td><td><code>long</code> (<code>double</code> için) / <code>int</code> (<code>float</code> için)</td><td><code>Math.round(2.6)</code> → <code>3L</code></td></tr>
+      <tr><td><code>Math.random()</code></td><td><code>double</code></td><td>$[0.0, 1.0)$ aralığında (0.0 dahil, 1.0 <strong>hariç</strong>)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--rule"><span class="box__label">Kural · $[a, b]$ Aralığında Rastgele Tamsayı</span>
+    <p>Alt sınır $a$ ve üst sınır $b$ dahil tam sayı üretmek için formül: <code>a + (int)(Math.random() * (b - a + 1))</code>. Parantezleri unutma: <code>(int)Math.random() * 10</code> önce <code>Math.random()</code>'ı <code>0</code>'a keser ve <strong>daima 0</strong> üretir!</p>
+  </div>
+</section>
+
+<section class="lsec" id="char-and-unicode" data-min="4">
+  <h2><code>char</code> veri tipi, ASCII/Unicode ve kaçış dizileri</h2>
+  <p><code>char</code> 16-bit <strong>Unicode</strong> karakter tutar ve tek tırnakla yazılır: <code>'A'</code>. En sık karşılaşılan ASCII aralıkları sıralıdır: <code>'0'..'9'</code> (48–57), <code>'A'..'Z'</code> (65–90), <code>'a'..'z'</code> (97–122). Bu yüzden <code>'b' - 'a' == 1</code> ve <code>(char)('A' + 2) == 'C'</code> geçerlidir.</p>
+  <p>Kaçış dizileri (<em>escape sequences</em>): <code>\n</code> (yeni satır), <code>\t</code> (sekme), <code>\"</code> (çift tırnak), <code>\\</code> (ters eğik çizgi). <code>Character</code> yardımcı sınıfı <code>isDigit(ch)</code>, <code>isLetter(ch)</code>, <code>toUpperCase(ch)</code> gibi testler sunar.</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · <code>'A' + 'B'</code> String Değildir!</span>
+    <p>İki <code>char</code> toplanınca Java bunları <code>int</code>'e yükseltir: <code>'A' + 'B'</code> → <code>65 + 66 = 131</code>! 2024 Final S12'de ilk ve son karakteri yazdırmak için <code>myString.charAt(0) + "" + myString.charAt(myString.length() - 1)</code> araya boş <code>""</code> koymazsan iki karakterin ASCII toplamı yazdırılır (veya <code>"" + ...</code> ile başlatılır).</p>
+  </div>
+  <div class="box box--example"><span class="box__label">Rakamın değeri</span>
+    <p><code>'7' - '0'</code> işleminde karakter kodlarının farkı alınır. Sonuç $55 - 48 = 7$ olur.</p>
+  </div>
+</section>
+
+<section class="lsec" id="string-methods-stepper" data-min="6">
+  <h2><code>String</code> metotları, dönüş tipleri ve canlı indeks izleyici</h2>
+  <p><code>String</code> ilkel (primitive) tip değil, <strong>değişmez (immutable)</strong> bir sınıftır. <code>s.toUpperCase()</code> veya <code>s.replace(" ", "")</code> orijinal <code>s</code>'yi değiştirmez; yeni bir <code>String</code> döndürür. Ayrıca <code>String</code> içerik eşitliği <code>==</code> ile değil <strong><code>s1.equals(s2)</code></strong> ile kontrol edilir!</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Metot</th><th>Dönüş Tipi</th><th>Ne Yapar?</th></tr></thead>
+    <tbody>
+      <tr><td><code>s.length()</code></td><td><code>int</code></td><td>Karakter sayısını döndürür (parantezli metot!)</td></tr>
+      <tr><td><code>s.charAt(i)</code></td><td><code>char</code></td><td><code>i</code> indeksindeki karakter (<code>0 .. length()-1</code>)</td></tr>
+      <tr><td><code>s.substring(a, b)</code></td><td><code>String</code></td><td><code>a</code> dahil, <code>b</code> <strong>hariç</strong> alt dizgi (uzunluk: $b - a$)</td></tr>
+      <tr><td><code>s.indexOf(x)</code></td><td><code>int</code></td><td>İlk eşleşme indeksi; bulunamazsa <code>-1</code></td></tr>
+      <tr><td><code>s.replace(old, nw)</code> / <code>toLowerCase()</code></td><td><code>String</code></td><td>Değiştirilmiş <em>yeni</em> <code>String</code></td></tr>
+    </tbody>
+  </table></div>
+  <div id="str-stepper"></div>
+  <div data-exam-ref="2024-final-q4"></div>
+  <div data-exam-ref="2019-final-q11"></div>
+  <div class="box box--intuition"><span class="box__label">Sınırlar arasını oku</span>
+    <p><code>substring(2, 5)</code> için ikinci indeksin hemen önüne ve beşinci indeksin hemen önüne birer çizgi çek. Arada üç karakter kalır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="string-concat-and-quiz" data-min="4">
+  <h2>Birleştirme (Concatenation) ve konsoldan <code>String</code> okuma</h2>
+  <p>2024 Bütünleme S17–18'de harika bir ikili soru çıktı: <code>arr[0]</code> ekrana <code>42</code>, <code>arr[0] + arr[1]</code> ise <code>425</code> yazdırıyor. Bu çıktı iki tamamen farklı tiple üretilebilir: <code>int[] arr = {42, 383};</code> (aritmetik toplama) <em>veya</em> <code>String[] arr = {"42", "5"};</code> (metin birleştirme)!</p>
+  <div class="quiz" id="cse101-ch4-q1">
+    <p class="quiz__q"><code>String s = "Akdeniz";</code> için <code>s.substring(2, 5)</code> ve <code>s.indexOf('z')</code> değerleri sırasıyla nedir?</p>
+    <button class="quiz__opt"><code>"deni"</code> ve <code>7</code><span class="why">substring(2, 5) indeks 5'i hariç tutar (yalnızca 2, 3, 4); son karakter indeksi length()-1 = 6'dır.</span></button>
+    <button class="quiz__opt" data-correct><code>"den"</code> ve <code>6</code><span class="why">0:A, 1:k, 2:d, 3:e, 4:n, 5:i, 6:z → indeks 2, 3, 4 = "den", 'z' indeksi = 6.</span></button>
+    <button class="quiz__opt"><code>"kde"</code> ve <code>6</code><span class="why">İndeksleme 0'dan başlar: 0:'A', 1:'k', 2:'d'.</span></button>
+  </div>
+  <div class="quiz" id="cse101-ch4-q2">
+    <p class="quiz__q">Bir <code>myString</code> içindeki tüm boşlukları kaldırıp ekrana yazdırmak için hangi ifade doğrudur? (2019 Final S24)</p>
+    <button class="quiz__opt"><code>System.out.print(myString.removeSpaces());</code><span class="why">Java String sınıfında removeSpaces() diye bir metot yoktur.</span></button>
+    <button class="quiz__opt" data-correct><code>System.out.print(myString.replace(" ", ""));</code><span class="why">replace(" ", "") tüm boşlukları boş dizgiyle değiştirerek yeni bir String döndürür.</span></button>
+    <button class="quiz__opt"><code>System.out.print(myString.trim());</code><span class="why">trim() yalnızca baş ve sondaki boşlukları siler, kelimeler arasındaki boşluklara dokunmaz.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const word = "Welcome to Java";
+  const chars = word.split("");
+  const frames = [
+    { title: "s.length()", marks: {}, ptrs: {}, result: word.length + " (int)", caption: "<strong>1. Uzunluk:</strong> <code>\"Welcome to Java\"</code> boşluklar dahil 15 karakterlidir. Geçerli indeksler <code>0</code>..<code>14</code>." },
+    { title: "s.charAt(0) ve s.charAt(s.length() - 1)", marks: { 0: "ok", 14: "ok" }, ptrs: { "0": 0, "len-1": 14 }, result: "'" + word.charAt(0) + "' ve '" + word.charAt(word.length - 1) + "' (char)", caption: "<strong>2. İlk ve son karakter:</strong> <code>charAt(0)</code> → <code>'W'</code>, <code>charAt(14)</code> → <code>'a'</code>. <code>charAt(15)</code> ise <code>StringIndexOutOfBoundsException</code> fırlatır!" },
+    { title: "s.substring(0, 5)", marks: { 0: "ok", 1: "ok", 2: "ok", 3: "ok", 4: "ok", 5: "bad" }, ptrs: { "begin": 0, "end(hariç)": 5 }, result: '"' + word.substring(0, 5) + '"' , caption: "<strong>3. Alt dizgi (üst sınır hariç):</strong> <code>substring(0, 5)</code> indeks 0, 1, 2, 3, 4'ü alır; 5. indeksteki <code>'m'</code> dahil edilmez (2019 Final S11)." },
+    { title: "s.indexOf(' ')", marks: { 7: "ok" }, ptrs: { "ilk boşluk": 7 }, result: word.indexOf(" ") + " (int)", caption: "<strong>4. Konum bulma:</strong> İlk boşluk karakteri indeks 7'dedir. <code>s.substring(0, 7)</code> → <code>\"Welcome\"</code>, <code>s.substring(8)</code> → <code>\"to Java\"</code>." },
+    { title: "s.indexOf('z')", marks: {}, ptrs: {}, result: word.indexOf("z") + " (int)", caption: "<strong>5. Bulunamadığında:</strong> Karakter dizgide yoksa <code>indexOf</code> hata fırlatmaz, <code>-1</code> döndürür." }
+  ];
+  const el = document.getElementById("str-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "String İndeks ve Metot İzleyici · s = \"Welcome to Java\"",
+      frames,
+      render(f, idx, stage) {
+        const display = chars.map(c => c === " " ? "␣" : c);
+        stage.innerHTML =
+          `<p class="src" style="margin-bottom:6px">Çağrı: <code>${f.title}</code> → Sonuç: <strong>${f.result}</strong></p>` +
+          Lab.arrayView(display, { marks: f.marks, pointers: f.ptrs });
+      }
+    });
+  }
+})();
+</script>

@@ -1,0 +1,107 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 3 · Ch 3 · <a href="https://github.com/AkdenizOS/CSE-101T-Computer-Programming-I/blob/main/resources/slides/pdf/CSE101_Chapter_03_Selections.pdf" target="_blank" rel="noopener noreferrer">Ch 3 Slayt (PDF) ↗</a></span>
+  </div>
+  <h1>Seçim Yapıları (<code>if</code>/<code>else</code>, <code>switch</code>) ve Mantıksal Operatörler</h1>
+  <p class="lead">İlişkisel karşılaştırmalar, <code>==</code> ile <code>=</code> tuzağı, süslü parantez ve dangling else hataları, doğruluk tabloları, short-circuit (<code>&amp;&amp;</code>, <code>||</code>) ve artık yıl kuralı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="boolean-and-if" data-min="4">
+  <h2><code>boolean</code> ifadeler ve <code>if</code> / <code>else if</code> / <code>else</code></h2>
+  <p><code>boolean</code> yalnızca <code>true</code> veya <code>false</code> alır. İlişkisel operatörler (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) iki değeri karşılaştırıp <code>boolean</code> döndürür. Tek <code>=</code> karşılaştırma değil <strong>atama</strong> operatörüdür!</p>
+  <div class="box box--trap"><span class="box__label">Tuzak · Sınavda Sık Çıkan 3 <code>if</code> Hatası</span>
+    <ul>
+      <li><strong><code>else</code> zorunlu değildir:</strong> Tek yönlü <code>if</code> kendi başına geçerlidir; ama bir <code>else</code> mutlaka kendinden önce gelen bir <code>if</code>'e bağlı olmalıdır.</li>
+      <li><strong>Eksik süslü parantez:</strong> <code>if (grade &gt;= 60)</code> altında <code>{ }</code> olmadan iki satır yazılıp arkasına <code>else</code> konursa derleyici <code>'else' without 'if'</code> hatası verir (Örnek Vize Find &amp; Fix S1).</li>
+      <li><strong><code>if (x &gt; 0);</code> noktalı virgülü:</strong> Koşulun hemen sonundaki <code>;</code> boş gövde oluşturur; bir alt satır koşuldan bağımsız olarak <em>her zaman</em> çalışır!</li>
+    </ul>
+  </div>
+  <div data-exam-ref="2024-final-q7"></div>
+</section>
+
+<section class="lsec" id="dangling-else-and-switch" data-min="4">
+  <h2>Dangling <code>else</code>, <code>switch</code> ve üçlü operatör (<code>?:</code>)</h2>
+  <p>İç içe <code>if</code> yapılarında girinti (indentation) derleyiciyi etkilemez: bir <code>else</code> daima <strong>en yakın eşleşmemiş <code>if</code></strong> ile eşleşir (<em>dangling else</em>). Bunu netleştirmek için her zaman süslü parantez <code>{ }</code> kullan.</p>
+  <p>Çok dallı eşitlik kontrollerinde <code>switch</code> (<code>int</code>, <code>char</code>, <code>byte</code>, <code>short</code>, <code>String</code>) kullanılabilir. Her <code>case</code> sonunda <code>break;</code> yazılmazsa yürütme bir sonraki <code>case</code>'e akar (<strong>fall-through</strong>). Kısa iki yönlü değer seçimi için üçlü operatör <code>kosul ? deger1 : deger2</code> kullanılır (örn. <code>int r = isOdd(4) ? 1 : 0;</code>).</p>
+  <div class="quiz" id="cse101-ch3-q1">
+    <p class="quiz__q">Aşağıdaki kod <code>int i = 1, j = 2, k = 3;</code> iken ekrana ne yazdırır?<br><code>if (i &gt; j) if (i &gt; k) System.out.print("A"); else System.out.print("B");</code></p>
+    <button class="quiz__opt"><code>A</code><span class="why">i &gt; j (1 &gt; 2) false olduğu için içteki if'e hiç girilmez.</span></button>
+    <button class="quiz__opt"><code>B</code><span class="why">else dış if'e değil, en yakın içteki if (i &gt; k)'ya bağlıdır! Dış if false olduğundan else de çalışmaz.</span></button>
+    <button class="quiz__opt" data-correct>Hiçbir şey yazdırmaz<span class="why">Dangling else kuralına göre else içteki if'e aittir. Dıştaki if (1 &gt; 2) false olduğu için bütün blok atlanır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="logic-and-precedence" data-min="5">
+  <h2>Mantıksal operatörler (<code>!</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>^</code>) ve öncelik</h2>
+  <p>Quiz 1 ve 2019 Final'de doğrudan 8 satırlık doğruluk tablosu sorulur. Operatörlerin anlamı ve öncelik sırası:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Öncelik</th><th>Operatör</th><th>Anlamı</th><th>Ne zaman <code>true</code>?</th></tr></thead>
+    <tbody>
+      <tr><td>1 (en yüksek)</td><td><code>!</code></td><td>NOT (Değil)</td><td>Operand <code>false</code> ise</td></tr>
+      <tr><td>2</td><td><code>^</code></td><td>XOR (Özel Veya)</td><td>İki operand <strong>farklı</strong> ise (<code>T^F</code>, <code>F^T</code>)</td></tr>
+      <tr><td>3</td><td><code>&amp;&amp;</code></td><td>AND (Ve)</td><td>Her iki operand da <code>true</code> ise</td></tr>
+      <tr><td>4 (en düşük)</td><td><code>||</code></td><td>OR (Veya)</td><td>En az biri <code>true</code> ise</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--example"><span class="box__label">Örnek · Artık Yıl (Leap Year · Chapter 3 &amp; Örnek Vize)</span>
+    <p>Bir yıl 4'e bölünüp 100'e bölünmüyorsa <strong>veya</strong> 400'e tam bölünüyorsa artık yıldır:</p>
+    <pre><code>boolean isLeap = (year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0);</code></pre>
+    <p>Ayrıca herhangi bir <code>boolean b</code> için <code>b || !b</code> her zaman <code>true</code> (totoloji), <code>b &amp;&amp; !b</code> her zaman <code>false</code> (çelişki) üretir (2024 Final S18).</p>
+  </div>
+  <div class="box box--rule"><span class="box__label">İşlem sırası</span>
+    <p><code>!</code> önce, <code>&amp;&amp;</code> ardından, <code>||</code> en son değerlendirilir. <code>A || B &amp;&amp; C</code> ifadesinin gruplaması $A \lor (B \land C)$ olur.</p>
+  </div>
+</section>
+
+<section class="lsec" id="short-circuit-stepper-sec" data-min="5">
+  <h2>Kısa devre (Short-Circuit) ve <code>sum++</code> vs <code>++sum</code></h2>
+  <p><code>&amp;&amp;</code> ve <code>||</code> operatörleri <strong>short-circuit (kısa devre)</strong> çalışır: <code>A &amp;&amp; B</code>'de <code>A</code> yanlışsa <code>B</code> <em>hiç çalıştırılmaz</em>; <code>A || B</code>'de <code>A</code> doğruysa <code>B</code> <em>hiç çalıştırılmaz</em>. Tek <code>&amp;</code> ve <code>|</code> ise her iki tarafı da daima çalıştırır.</p>
+  <p>Aşağıdaki adımlayıcıda Örnek Vize S7'deki dört şıkkın <code>int sum = 0, total = 0;</code> başlangıcıyla nasıl değerlendirildiğini izle:</p>
+  <div id="sc-stepper"></div>
+  <div data-exam-ref="midterm-ex-q7"></div>
+  <div class="quiz" id="cse101-ch3-q2">
+    <p class="quiz__q">Quiz 1 doğruluk tablosundan: <code>A = false, B = true, C = true</code> iken <code>B || A &amp;&amp; C</code> ve <code>B &amp;&amp; A || C</code> ifadelerinin sonuçları sırasıyla nedir?</p>
+    <button class="quiz__opt" data-correct><code>true</code> ve <code>true</code><span class="why">&amp;&amp; önceliklidir: B || (A &amp;&amp; C) = true || false = true; (B &amp;&amp; A) || C = false || true = true.</span></button>
+    <button class="quiz__opt"><code>true</code> ve <code>false</code><span class="why">B &amp;&amp; A false olsa da || C (true) sonucu true yapar.</span></button>
+    <button class="quiz__opt"><code>false</code> ve <code>true</code><span class="why">B true olduğu için B || (...) kısa devre ile hemen true döner.</span></button>
+  </div>
+  <div class="box box--intuition"><span class="box__label">İkinci koşul gerekli mi?</span>
+    <p><code>x != 0 &amp;&amp; 12 / x &gt; 2</code> ifadesinde <code>x</code> sıfırsa ilk koşul sonucu belirler. Bölme hiç yapılmaz. Koşulların yerini değiştirirsen ne olur?</p>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const cases = [
+    { opt: "a) 3 < 2 && total > 0 || sum++ == total", groups: "(3 < 2 && total > 0) || (sum++ == total)", left: "3 < 2 → false (total > 0 kısa devre!)", right: "sum++ önce 0 verir (sonra sum=1); 0 == 0 → true", evaluate() { let sum = 0; const total = 0; const res = 3 < 2 && total > 0 || sum++ === total; return { res, sumAfter: sum }; }, note: "&& öncelikli olduğundan sol grup false. || sağ tarafı çalıştırmak zorunda: post-increment sum++ eski değer 0 ile karşılaştırır → true! Gövde ÇALIŞIR." },
+    { opt: "b) 3 < 2 && total > 0 || ++sum == total", groups: "(3 < 2 && total > 0) || (++sum == total)", left: "3 < 2 → false (kısa devre)", right: "++sum önce sum=1 yapar; 1 == 0 → false", evaluate() { let sum = 0; const total = 0; const res = 3 < 2 && total > 0 || ++sum === total; return { res, sumAfter: sum }; }, note: "Pre-increment ++sum karşılaştırmadan önce sum'ı 1'e çıkarır: 1 == 0 false → false || false = false." },
+    { opt: "c) total > 0 || 3 < 2 && sum++ == total", groups: "total > 0 || (3 < 2 && sum++ == total)", left: "total > 0 → false", right: "3 < 2 → false (sum++ kısa devre edildi!)", evaluate() { let sum = 0; const total = 0; const res = total > 0 || 3 < 2 && sum++ === total; return { res, sumAfter: sum }; }, note: "&& önceliği nedeniyle sağ grup (3 < 2 && sum++ == total) olarak gruplanır. 3 < 2 false olduğu için sum++ HİÇ çalışmaz (sum=0 kalır) → false." },
+    { opt: "d) total > 0 || 3 < 2 && ++sum == total", groups: "total > 0 || (3 < 2 && ++sum == total)", left: "total > 0 → false", right: "3 < 2 → false (++sum kısa devre edildi!)", evaluate() { let sum = 0; const total = 0; const res = total > 0 || 3 < 2 && ++sum === total; return { res, sumAfter: sum }; }, note: "Yine 3 < 2 false olduğundan && kısa devre yapar; ++sum hiç çalışmaz ve sonuç false olur." }
+  ];
+  const el = document.getElementById("sc-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Örnek Vize S7 · Öncelik, Kısa Devre ve ++ İzleyici (sum = 0, total = 0)",
+      frames: cases.map((c, idx) => ({ ...c, ...c.evaluate(), caption: `<strong>Şık ${idx + 1}:</strong> ${c.note}` })),
+      render(f, idx, stage) {
+        const border = f.res ? "var(--ok)" : "var(--bad)";
+        const bg = f.res ? "var(--ok-bg)" : "var(--bad-bg)";
+        stage.innerHTML =
+          `<div style="padding:12px 14px;border:2px solid ${border};border-radius:10px;background:var(--paper);color:var(--fg)">
+            <div style="font-family:var(--mono,monospace);font-weight:700;margin-bottom:6px">${f.opt}</div>
+            <div class="src" style="margin-bottom:8px">Öncelik gruplaması: <code>${f.groups}</code></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:8px">
+              <div style="padding:8px;border:1px solid var(--border-strong);border-radius:8px"><strong>Sol taraf:</strong><br>${f.left}</div>
+              <div style="padding:8px;border:1px solid var(--border-strong);border-radius:8px"><strong>Sağ taraf:</strong><br>${f.right}</div>
+            </div>
+            <div style="padding:6px 10px;border-radius:6px;background:${bg};display:inline-block;font-weight:700">Sonuç: ${f.res ? "TRUE (if gövdesi çalışır ✓)" : "FALSE (atlanır ✗)"} · Sonraki sum = ${f.sumAfter}</div>
+          </div>`;
+      }
+    });
+  }
+})();
+</script>
